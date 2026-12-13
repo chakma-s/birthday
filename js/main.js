@@ -56,8 +56,23 @@
   function setupInteractions(config, animations, music) {
     const beginBtn = document.getElementById("begin-surprise-btn");
     if (beginBtn) {
-      beginBtn.addEventListener("click", () => {
+      beginBtn.addEventListener("click", (event) => {
+        event.preventDefault();
         music.startOnInteraction();
+
+        if (document.body.classList.contains("is-locked")) {
+          document.body.classList.remove("is-locked");
+          document.querySelectorAll("[data-photo-index]").forEach((img) => {
+            img.loading = "eager";
+          });
+          // Re-measure canvases after unlocking Sections 2-4
+          window.dispatchEvent(new Event("resize"));
+        }
+
+        const momentsSection = document.getElementById("moments");
+        if (momentsSection) {
+          momentsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
       });
     }
 
@@ -124,7 +139,7 @@
     }
   }
 
-  document.addEventListener("DOMContentLoaded", () => {
+  function boot() {
     const config = window.BIRTHDAY_CONFIG || {};
     hydrateConfig(config);
 
@@ -135,5 +150,11 @@
     music.init();
 
     setupInteractions(config, animations, music);
-  });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
 })();

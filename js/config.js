@@ -89,7 +89,8 @@ window.BIRTHDAY_CONFIG = {
 
   // Background Music Playlist (up to 5 local MP3 or WAV files)
   music: {
-    volume: 0.36,
+    volume: 1.0,
+    boost: 1.85,
     tracks: [
       "assets/music/song-1.mp3"
     ]

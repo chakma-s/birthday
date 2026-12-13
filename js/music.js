@@ -1,9 +1,8 @@
 /**
  * Background Music Playlist Controller
  * - Supports up to 5 local MP3/WAV tracks
- * - Attempts immediate playback on landing; if blocked by browser autoplay policy,
- *   surfaces a subtle prompt and unlocks synchronously on the very first user gesture
- * - Loops seamlessly and handles missing/unsupported files gracefully
+ * - Plays at full volume with a soft Web Audio limiter boost on HTTP/HTTPS
+ * - Unlocks synchronously on first user interaction and loops seamlessly
  */
 window.BirthdayMusic = (function () {
   const STORAGE_KEY = "birthday_music_muted";
@@ -11,21 +10,24 @@ window.BirthdayMusic = (function () {
   function createMusicController(options) {
     const rawTracks = Array.isArray(options?.tracks) ? options.tracks.slice(0, 5) : [];
     const tracks = rawTracks.filter((src) => typeof src === "string" && src.trim().length > 0);
-    const targetVolume = typeof options?.volume === "number" ? Math.min(1, Math.max(0.05, options.volume)) : 0.36;
+    const targetVolume = typeof options?.volume === "number" ? Math.min(1, Math.max(0.05, options.volume)) : 1.0;
+    const boostGain = typeof options?.boost === "number" ? Math.min(3.0, Math.max(1.0, options.boost)) : 1.65;
     const toggleBtn = document.getElementById("music-toggle");
-    const promptBtn = document.getElementById("music-prompt");
 
     let currentIndex = 0;
     let consecutiveErrors = 0;
     let hasStarted = false;
     let isPlaying = false;
     let isMuted = readSavedMuteState();
-    let fadeTimer = null;
     let unlockListenersBound = false;
 
+    let audioCtx = null;
+    let boostInitialized = false;
+
     const audio = new Audio();
-    audio.preload = "auto";
-    audio.volume = 0;
+    audio.playsInline = true;
+    audio.preload = "metadata";
+    audio.volume = targetVolume;
 
     function readSavedMuteState() {
       try {
@@ -43,13 +45,33 @@ window.BirthdayMusic = (function () {
       }
     }
 
-    function hidePrompt() {
-      if (promptBtn) promptBtn.hidden = true;
-    }
+    function setupAudioBoost() {
+      if (boostInitialized || boostGain <= 1.0) return;
+      if (window.location.protocol === "file:") return;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
 
-    function showPrompt() {
-      if (promptBtn && !isMuted && !hasStarted) {
-        promptBtn.hidden = false;
+      try {
+        audioCtx = new AudioCtx();
+        const source = audioCtx.createMediaElementSource(audio);
+        const gainNode = audioCtx.createGain();
+        gainNode.gain.value = boostGain;
+
+        // Soft broadcast limiter prevents clipping when boosting quiet tracks
+        const limiter = audioCtx.createDynamicsCompressor();
+        limiter.threshold.value = -3;
+        limiter.knee.value = 6;
+        limiter.ratio.value = 12;
+        limiter.attack.value = 0.003;
+        limiter.release.value = 0.15;
+
+        source.connect(gainNode);
+        gainNode.connect(limiter);
+        limiter.connect(audioCtx.destination);
+        boostInitialized = true;
+      } catch {
+        audioCtx = null;
+        boostInitialized = false;
       }
     }
 
@@ -62,29 +84,6 @@ window.BirthdayMusic = (function () {
         "aria-label",
         isMuted ? "Unmute background music" : "Mute background music"
       );
-    }
-
-    function fadeVolume(toVolume) {
-      if (fadeTimer) {
-        window.clearInterval(fadeTimer);
-        fadeTimer = null;
-      }
-      const steps = 8;
-      const startVolume = Math.min(toVolume, 0.14);
-      audio.volume = startVolume;
-      const delta = (toVolume - startVolume) / steps;
-      let step = 0;
-
-      fadeTimer = window.setInterval(() => {
-        step += 1;
-        const next = Math.min(1, Math.max(0, startVolume + delta * step));
-        audio.volume = next;
-        if (step >= steps) {
-          audio.volume = toVolume;
-          window.clearInterval(fadeTimer);
-          fadeTimer = null;
-        }
-      }, 45);
     }
 
     function loadTrack(index) {
@@ -102,13 +101,20 @@ window.BirthdayMusic = (function () {
       gestureEvents.forEach((evt) => window.removeEventListener(evt, handleUnlockGesture, true));
     }
 
-    function playCurrentTrack(fromUserGesture) {
+    function playCurrentTrack() {
       if (!tracks.length || isMuted) return;
       if (!audio.src) {
         loadTrack(currentIndex);
       }
 
+      setupAudioBoost();
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+
+      audio.preload = "auto";
       audio.muted = false;
+      audio.volume = targetVolume;
       const playPromise = audio.play();
       if (playPromise && typeof playPromise.then === "function") {
         playPromise
@@ -116,17 +122,12 @@ window.BirthdayMusic = (function () {
             hasStarted = true;
             isPlaying = true;
             consecutiveErrors = 0;
-            fadeVolume(targetVolume);
-            hidePrompt();
             syncButtonUI();
             removeUnlockListeners();
           })
           .catch(() => {
             isPlaying = false;
             syncButtonUI();
-            if (!fromUserGesture) {
-              showPrompt();
-            }
           });
       }
     }
@@ -136,7 +137,7 @@ window.BirthdayMusic = (function () {
         removeUnlockListeners();
         return;
       }
-      playCurrentTrack(true);
+      playCurrentTrack();
     }
 
     function advanceTrack(fromError) {
@@ -145,7 +146,6 @@ window.BirthdayMusic = (function () {
         consecutiveErrors += 1;
         if (consecutiveErrors >= tracks.length) {
           isPlaying = false;
-          hidePrompt();
           syncButtonUI();
           return;
         }
@@ -155,7 +155,7 @@ window.BirthdayMusic = (function () {
 
       loadTrack(currentIndex + 1);
       if (!isMuted) {
-        playCurrentTrack(false);
+        playCurrentTrack();
       }
     }
 
@@ -169,7 +169,7 @@ window.BirthdayMusic = (function () {
 
     function startOnInteraction() {
       if (hasStarted || isMuted || !tracks.length) return;
-      playCurrentTrack(true);
+      playCurrentTrack();
     }
 
     function toggleMute() {
@@ -179,11 +179,13 @@ window.BirthdayMusic = (function () {
       if (isMuted) {
         audio.muted = true;
         audio.pause();
+        if (audioCtx && audioCtx.state === "running") {
+          audioCtx.suspend().catch(() => {});
+        }
         isPlaying = false;
-        hidePrompt();
       } else {
         audio.muted = false;
-        playCurrentTrack(true);
+        playCurrentTrack();
       }
       syncButtonUI();
     }
@@ -192,7 +194,6 @@ window.BirthdayMusic = (function () {
       syncButtonUI();
       if (!tracks.length) {
         if (toggleBtn) toggleBtn.hidden = true;
-        hidePrompt();
         return;
       }
 
@@ -205,23 +206,10 @@ window.BirthdayMusic = (function () {
         });
       }
 
-      if (promptBtn) {
-        promptBtn.addEventListener("click", (event) => {
-          event.stopPropagation();
-          startOnInteraction();
-        });
-      }
-
-      // Capture phase ensures first tap anywhere unlocks audio synchronously
       unlockListenersBound = true;
       gestureEvents.forEach((evt) =>
         window.addEventListener(evt, handleUnlockGesture, { capture: true, passive: true })
       );
-
-      // Attempt immediate playback as soon as the user lands on the site
-      if (!isMuted) {
-        playCurrentTrack(false);
-      }
     }
 
     return {

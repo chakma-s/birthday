@@ -16,7 +16,7 @@
 
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="is-locked">
   <!-- Ambient Fairy-Dust & Golden Sparkle Particle Layer -->
   <div class="ambient-sky" aria-hidden="true">
     <canvas id="ambient-particles"></canvas>
@@ -26,11 +26,6 @@
   <div class="snowfall-sky" id="snowfall-sky" aria-hidden="true">
     <canvas id="scroll-snowfall"></canvas>
   </div>
-
-  <!-- Subtle Auto-Hiding Music Prompt (shown only when browser blocks unmuted autoplay) -->
-  <button id="music-prompt" class="music-prompt" type="button" hidden>
-    ♪ Tap anywhere for music
-  </button>
 
   <!-- Fixed Circular Music Toggle (Bottom-Right) -->
   <button
@@ -278,6 +273,7 @@
         <a href="#moments" id="begin-surprise-btn" class="hero-cta">
           <span class="hero-cta__spark" aria-hidden="true">✦</span>
           <span data-config="hero.ctaLabel">Open Your Surprise</span>
+          <span class="hero-cta__spark" aria-hidden="true">✦</span>
         </a>
       </div>
 

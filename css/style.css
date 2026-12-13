@@ -74,6 +74,22 @@ button {
   color: inherit;
 }
 
+body.is-locked {
+  overflow: hidden;
+  height: 100vh;
+  height: 100svh;
+}
+
+body.is-locked .section:not(.section--entrance) {
+  display: none;
+}
+
+body.is-locked .scroll-cue {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
 /* ==========================================================================
    AMBIENT FAIRY-DUST PARTICLE LAYER & FIXED MUSIC CONTROL
    ========================================================================== */
@@ -98,25 +114,6 @@ button {
   z-index: 3;
   opacity: 0;
   transition: opacity 0.6s ease;
-}
-
-.music-prompt {
-  position: fixed;
-  right: calc(max(22px, env(safe-area-inset-right)) + 60px);
-  bottom: calc(max(22px, env(safe-area-inset-bottom)) + 7px);
-  z-index: 49;
-  padding: 0.42rem 0.95rem;
-  border-radius: 999px;
-  border: 1px solid var(--gold-border);
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  color: var(--plum-ink);
-  font-size: 0.84rem;
-  font-weight: 500;
-  box-shadow: 0 8px 24px rgba(90, 62, 112, 0.16);
-  cursor: pointer;
-  animation: noteUnfold 0.45s var(--ease-dreamy) both;
 }
 
 .music-toggle {
@@ -625,30 +622,54 @@ button {
 }
 
 .hero-cta {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.85rem 1.85rem;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 56px;
+  padding: clamp(0.95rem, 2.2vh, 1.35rem) clamp(2rem, 4.8vw, 3.35rem);
   border-radius: 999px;
   text-decoration: none;
-  font-weight: 500;
-  font-size: 0.96rem;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(1.22rem, 2.3vw, 1.68rem);
   letter-spacing: 0.02em;
   color: var(--white);
-  background: linear-gradient(135deg, #B69AE8 0%, #8C6BB1 52%, #6B527F 100%);
-  border: 1px solid rgba(255, 241, 214, 0.55);
-  box-shadow: 0 12px 28px rgba(90, 62, 112, 0.26), 0 0 18px rgba(253, 230, 138, 0.3);
+  text-shadow: 0 2px 6px rgba(45, 25, 62, 0.42);
+  background: linear-gradient(135deg, #A87FE0 0%, #8057B3 48%, #5A3E70 100%);
+  border: 2.5px solid #FDE68A;
+  box-shadow: 0 14px 34px rgba(90, 62, 112, 0.34), 0 0 28px rgba(253, 230, 138, 0.78);
+  overflow: hidden;
+  animation: ctaBeacon 2.2s ease-in-out infinite;
   transition: transform 0.35s var(--ease-dreamy), box-shadow 0.35s var(--ease-dreamy);
 }
 
+.hero-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 251, 235, 0.36) 50%, transparent 75%);
+  transform: translateX(-120%);
+  animation: hintShimmer 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
 .hero-cta:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 16px 36px rgba(90, 62, 112, 0.34), 0 0 24px rgba(253, 230, 138, 0.45);
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 18px 40px rgba(90, 62, 112, 0.42), 0 0 36px rgba(253, 230, 138, 0.96);
 }
 
 .hero-cta__spark {
-  font-size: 0.85rem;
+  position: relative;
+  z-index: 2;
+  font-size: 1em;
   color: var(--lantern-gold);
+}
+
+.hero-cta > span:not(.hero-cta__spark) {
+  position: relative;
+  z-index: 2;
 }
 
 .scroll-cue {
@@ -1804,8 +1825,14 @@ button {
   }
 
   .hero-card {
-    padding: 1.75rem 1.2rem;
+    padding: 1.55rem 1.05rem;
     border-radius: 26px;
+  }
+
+  .hero-cta {
+    width: min(100%, 315px);
+    padding: 0.95rem 1.4rem;
+    font-size: clamp(1.15rem, 4.8vw, 1.38rem);
   }
 
   .scrapbook-trio {
@@ -1837,13 +1864,6 @@ button {
   }
   .photo-frame--cameo.reveal-item.is-visible {
     transform: rotate(1.2deg);
-  }
-
-  .music-prompt {
-    right: calc(max(16px, env(safe-area-inset-right)) + 56px);
-    bottom: calc(max(16px, env(safe-area-inset-bottom)) + 6px);
-    font-size: 0.78rem;
-    padding: 0.36rem 0.8rem;
   }
 
   .music-toggle {
@@ -1963,6 +1983,8 @@ button {
   .sparkle-star,
   .candle-flame,
   .candle-halo,
+  .hero-cta,
+  .hero-cta::before,
   .cake-hint-wrap,
   .cake-hint-wrap::before,
   .cake-pointer,
