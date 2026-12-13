@@ -65,6 +65,10 @@ a {
   touch-action: manipulation;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 button {
   font: inherit;
   color: inherit;
@@ -94,6 +98,25 @@ button {
   z-index: 3;
   opacity: 0;
   transition: opacity 0.6s ease;
+}
+
+.music-prompt {
+  position: fixed;
+  right: calc(max(22px, env(safe-area-inset-right)) + 60px);
+  bottom: calc(max(22px, env(safe-area-inset-bottom)) + 7px);
+  z-index: 49;
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--gold-border);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--plum-ink);
+  font-size: 0.84rem;
+  font-weight: 500;
+  box-shadow: 0 8px 24px rgba(90, 62, 112, 0.16);
+  cursor: pointer;
+  animation: noteUnfold 0.45s var(--ease-dreamy) both;
 }
 
 .music-toggle {
@@ -1814,6 +1837,13 @@ button {
   }
   .photo-frame--cameo.reveal-item.is-visible {
     transform: rotate(1.2deg);
+  }
+
+  .music-prompt {
+    right: calc(max(16px, env(safe-area-inset-right)) + 56px);
+    bottom: calc(max(16px, env(safe-area-inset-bottom)) + 6px);
+    font-size: 0.78rem;
+    padding: 0.36rem 0.8rem;
   }
 
   .music-toggle {
