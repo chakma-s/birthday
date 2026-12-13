@@ -1,0 +1,1952 @@
+/* ==========================================================================
+   DESIGN SYSTEM — PIXAR FAIRYTALE & TANGLED PRINCESS WONDERLAND
+   ========================================================================== */
+:root {
+  --blush: #FCE7F3;
+  --rose-candy: #FBCFE8;
+  --lavender: #E9D5FF;
+  --powder-blue: #DCEBFF;
+  --sky-blue: #BFDBFE;
+  --cream: #FFF1D6;
+  --lantern-gold: #FDE68A;
+  --royal-gold: #C89D54;
+  --violet: #B69AE8;
+  --mauve: #6B527F;
+  --plum-ink: #5A3E70;
+  --white: #FFFFFF;
+
+  --mauve-soft: rgba(90, 62, 112, 0.86);
+  --mauve-muted: rgba(90, 62, 112, 0.68);
+  --violet-border: rgba(182, 154, 232, 0.48);
+  --gold-border: rgba(200, 157, 84, 0.45);
+
+  --shadow-soft: 0 20px 50px rgba(90, 62, 112, 0.14);
+  --shadow-card: 0 20px 52px rgba(90, 62, 112, 0.14), 0 4px 14px rgba(182, 154, 232, 0.22);
+  --shadow-hover: 0 28px 62px rgba(90, 62, 112, 0.20), 0 8px 22px rgba(200, 157, 84, 0.22);
+
+  --font-display: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-serif: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-script: 'Great Vibes', 'Brush Script MT', 'Segoe Script', cursive;
+
+  --ease-dreamy: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--plum-ink);
+  background: linear-gradient(180deg, var(--blush) 0%, var(--lavender) 38%, var(--powder-blue) 70%, var(--blush) 100%);
+  line-height: 1.65;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* ==========================================================================
+   AMBIENT FAIRY-DUST PARTICLE LAYER & FIXED MUSIC CONTROL
+   ========================================================================== */
+.ambient-sky {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+#ambient-particles,
+#scroll-snowfall {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.snowfall-sky {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.music-toggle {
+  position: fixed;
+  right: max(22px, env(safe-area-inset-right));
+  bottom: max(22px, env(safe-area-inset-bottom));
+  z-index: 50;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold-border);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--plum-ink);
+  box-shadow: 0 10px 28px rgba(90, 62, 112, 0.2), 0 0 14px rgba(253, 230, 138, 0.35);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.3s var(--ease-dreamy), box-shadow 0.3s var(--ease-dreamy), background-color 0.3s ease;
+}
+
+.music-toggle:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 14px 32px rgba(90, 62, 112, 0.26);
+  background: var(--white);
+}
+
+.music-toggle:focus-visible,
+.hero-cta:focus-visible,
+.envelope-card:focus-visible,
+.cake-stage:focus-visible,
+.scroll-cue:focus-visible {
+  outline: 2px solid var(--plum-ink);
+  outline-offset: 4px;
+}
+
+.music-toggle__icon {
+  width: 21px;
+  height: 21px;
+  position: relative;
+  z-index: 2;
+}
+
+.music-toggle__icon--off {
+  display: none;
+}
+
+.music-toggle.is-muted .music-toggle__icon--on {
+  display: none;
+}
+
+.music-toggle.is-muted .music-toggle__icon--off {
+  display: block;
+  opacity: 0.72;
+}
+
+.music-toggle__ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(200, 157, 84, 0.58);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.music-toggle.is-playing:not(.is-muted) .music-toggle__ring {
+  animation: musicPulse 2.8s ease-out infinite;
+}
+
+@keyframes musicPulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   SHARED SECTION ARCHITECTURE (EXACT 4 SECTIONS)
+   ========================================================================== */
+.section {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(2.4rem, 4.5vh, 4rem) clamp(1.25rem, 4vw, 3rem);
+  overflow: hidden;
+}
+
+.container {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: clamp(1.25rem, 3vh, 2.25rem);
+}
+
+.section-eyebrow {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-script);
+  font-size: clamp(1.5rem, 2.6vw, 2.05rem);
+  color: var(--plum-ink);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.12;
+  color: var(--plum-ink);
+  letter-spacing: -0.01em;
+}
+
+.section-title--left {
+  text-align: left;
+  font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+}
+
+.cloud-border {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: clamp(44px, 5.5vh, 78px);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.cloud-border--bottom {
+  bottom: -1px;
+}
+
+/* ==========================================================================
+   FLOATING TANGLED LANTERNS, BUTTERFLIES & PRINCESS SPARKLES
+   ========================================================================== */
+.floating-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.lantern {
+  position: absolute;
+  width: clamp(38px, 4vw, 56px);
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 18px rgba(253, 230, 138, 0.65));
+  animation: lanternFloat 7.5s ease-in-out infinite;
+}
+
+.lantern svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.lantern--hero-left {
+  top: 23%;
+  left: 11%;
+}
+
+.lantern--hero-right {
+  top: 32%;
+  right: 11%;
+  width: clamp(32px, 3.2vw, 46px);
+  animation-delay: 1.8s;
+  animation-duration: 8.4s;
+}
+
+.lantern--moments {
+  top: 18%;
+  right: 4.5%;
+  width: clamp(34px, 3.3vw, 48px);
+  animation-delay: 0.8s;
+  z-index: 3;
+}
+
+.lantern--magic-left {
+  top: 14%;
+  left: 3.5%;
+  width: clamp(38px, 3.6vw, 52px);
+  animation-delay: 0.4s;
+}
+
+.lantern--magic-right {
+  bottom: 18%;
+  right: 3.5%;
+  width: clamp(32px, 3.1vw, 44px);
+  animation-delay: 2.2s;
+  animation-duration: 8.8s;
+}
+
+.butterfly {
+  position: absolute;
+  display: inline-block;
+  width: clamp(34px, 3.8vw, 48px);
+  height: auto;
+}
+
+.butterfly svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.butterfly .wing--left {
+  transform-origin: 24px 21px;
+  animation: flutterLeft 3.4s ease-in-out infinite;
+}
+
+.butterfly .wing--right {
+  transform-origin: 24px 21px;
+  animation: flutterRight 3.4s ease-in-out infinite;
+}
+
+.butterfly--1 {
+  top: 18%;
+  left: 20%;
+  animation: driftFloat 8.5s ease-in-out infinite;
+}
+
+.butterfly--2 {
+  top: 24%;
+  right: 19%;
+  width: clamp(30px, 3.4vw, 42px);
+  animation: driftFloat 9.8s ease-in-out infinite reverse;
+}
+
+.butterfly--sakura {
+  bottom: 20%;
+  left: 4.5%;
+  width: clamp(32px, 3.4vw, 44px);
+  animation: driftFloat 8.8s ease-in-out infinite;
+}
+
+/* Animated Cute Songbirds */
+.bird {
+  position: absolute;
+  width: clamp(42px, 4.4vw, 56px);
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 12px rgba(90, 62, 112, 0.14));
+}
+
+.bird svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.bird__wing {
+  transform-origin: 24px 22px;
+  animation: birdFlap 0.9s ease-in-out infinite alternate;
+}
+
+.bird--hero {
+  top: 15%;
+  right: 26%;
+  animation: birdGlide 8.2s ease-in-out infinite;
+}
+
+.bird--sakura {
+  top: 21%;
+  left: 7%;
+  animation: birdGlide 9s ease-in-out infinite reverse;
+}
+
+.bird--magic {
+  top: 12%;
+  right: 18%;
+  width: clamp(38px, 4vw, 50px);
+  animation: birdGlide 8.5s ease-in-out infinite;
+}
+
+/* Animated Puppy & Kitten Companions */
+.pet-companion {
+  position: absolute;
+  z-index: 5;
+  width: clamp(82px, 8.8vw, 114px);
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 20px rgba(90, 62, 112, 0.16));
+  animation: petBob 4.2s ease-in-out infinite;
+}
+
+.pet-companion svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.pet-companion--puppy {
+  bottom: 18px;
+  left: 4.2%;
+}
+
+.pet-companion--kitten {
+  bottom: 18px;
+  right: 92px;
+  animation-delay: 1.1s;
+}
+
+.pet__tail {
+  transform-origin: 26px 66px;
+  animation: tailWag 1.1s ease-in-out infinite alternate;
+}
+
+.pet__tail--cat {
+  transform-origin: 80px 68px;
+  animation: tailSway 2.4s ease-in-out infinite alternate;
+}
+
+/* Hanging Japanese Sakura Cherry Blossom Branches */
+.sakura-branch {
+  position: absolute;
+  width: clamp(200px, 26vw, 350px);
+  height: auto;
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(0 8px 16px rgba(90, 62, 112, 0.10));
+}
+
+.sakura-branch--tl {
+  top: 0;
+  left: 0;
+  transform-origin: top left;
+  animation: branchSway 7.5s ease-in-out infinite;
+}
+
+.sakura-branch--tr {
+  top: 0;
+  right: 0;
+  transform-origin: top right;
+  animation: branchSway 8.2s ease-in-out infinite reverse;
+}
+
+.sakura-branch--magic {
+  top: 0;
+  right: 0;
+  transform-origin: top right;
+  animation: branchSway 7.8s ease-in-out infinite;
+}
+
+.sakura-branch--finale {
+  top: 0;
+  left: 0;
+  width: clamp(180px, 22vw, 300px);
+  transform-origin: top left;
+  animation: branchSway 8.6s ease-in-out infinite;
+}
+
+.letter-sakura {
+  position: absolute;
+  top: -14px;
+  right: -12px;
+  width: 44px;
+  height: 44px;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 10px rgba(90, 62, 112, 0.14));
+}
+
+.sparkle-star {
+  position: absolute;
+  color: #FFFBEB;
+  text-shadow: 0 0 12px rgba(253, 230, 138, 0.95), 0 0 18px rgba(182, 154, 232, 0.75);
+  font-size: 1.25rem;
+  animation: twinkle 3.6s ease-in-out infinite;
+}
+
+.sparkle-star--1 { top: 20%; left: 28%; animation-delay: 0s; }
+.sparkle-star--2 { top: 68%; left: 23%; font-size: 0.95rem; animation-delay: 0.9s; }
+.sparkle-star--3 { top: 30%; right: 26%; font-size: 1.1rem; animation-delay: 1.6s; }
+.sparkle-star--4 { bottom: 24%; right: 24%; animation-delay: 2.3s; }
+
+/* ==========================================================================
+   SECTION 1: THE GRAND ENTRANCE (PRINCESS CASTLE SKY BACKDROP)
+   ========================================================================== */
+.section--entrance {
+  background-color: var(--lavender);
+  text-align: center;
+  padding-bottom: 4.5rem;
+}
+
+.section-backdrop--entrance {
+  background-image: url('../assets/decorations/princess-sky-bg.jpg');
+}
+
+.section-backdrop--entrance::after {
+  background: radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.14) 0%, rgba(233, 213, 255, 0.08) 60%, transparent 100%);
+}
+
+.hero-card {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 660px;
+  padding: clamp(1.45rem, 3.3vh, 2.55rem) clamp(1.5rem, 4.5vw, 3.5rem);
+  border-radius: 36px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.56) 0%, rgba(252, 231, 243, 0.44) 52%, rgba(233, 213, 255, 0.46) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 22px 55px rgba(90, 62, 112, 0.16), inset 0 0 24px rgba(255, 255, 255, 0.45);
+  animation: heroRise 1.1s var(--ease-dreamy) both;
+}
+
+.hero-halo {
+  position: absolute;
+  inset: -12px;
+  border-radius: 44px;
+  border: 1px solid rgba(200, 157, 84, 0.34);
+  pointer-events: none;
+}
+
+.princess-tiara {
+  display: block;
+  width: clamp(118px, 13vw, 156px);
+  height: auto;
+  margin: 0 auto 0.45rem;
+  filter: drop-shadow(0 8px 18px rgba(154, 107, 30, 0.32));
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  margin: 0 0 0.7rem;
+  padding: 0.3rem 1.2rem;
+  border-radius: 999px;
+  background: rgba(255, 241, 214, 0.84);
+  border: 1px solid var(--gold-border);
+  font-family: var(--font-script);
+  font-size: clamp(1.22rem, 4.5vw, 1.9rem);
+  color: var(--plum-ink);
+  line-height: 1.25;
+}
+
+.hero-title {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+}
+
+.hero-greeting {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.12;
+  color: var(--plum-ink);
+}
+
+.hero-name {
+  font-family: var(--font-script);
+  font-size: clamp(3.5rem, 7.8vw, 5.9rem);
+  font-weight: 400;
+  line-height: 1.04;
+  color: var(--plum-ink);
+  text-shadow: 0 6px 26px rgba(182, 154, 232, 0.52), 0 0 28px rgba(255, 255, 255, 0.92);
+  padding: 0.08em 0.18em;
+}
+
+.hero-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  margin: 0.45rem auto 0.85rem;
+  width: min(220px, 60%);
+}
+
+.hero-divider__line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--royal-gold), transparent);
+}
+
+.hero-divider__gem {
+  color: var(--royal-gold);
+  font-size: 0.95rem;
+}
+
+.hero-subtitle {
+  margin: 0 auto 1.55rem;
+  max-width: 490px;
+  font-size: clamp(0.96rem, 1.4vw, 1.1rem);
+  color: var(--mauve-soft);
+  line-height: 1.68;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.85rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.96rem;
+  letter-spacing: 0.02em;
+  color: var(--white);
+  background: linear-gradient(135deg, #B69AE8 0%, #8C6BB1 52%, #6B527F 100%);
+  border: 1px solid rgba(255, 241, 214, 0.55);
+  box-shadow: 0 12px 28px rgba(90, 62, 112, 0.26), 0 0 18px rgba(253, 230, 138, 0.3);
+  transition: transform 0.35s var(--ease-dreamy), box-shadow 0.35s var(--ease-dreamy);
+}
+
+.hero-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px rgba(90, 62, 112, 0.34), 0 0 24px rgba(253, 230, 138, 0.45);
+}
+
+.hero-cta__spark {
+  font-size: 0.85rem;
+  color: var(--lantern-gold);
+}
+
+.scroll-cue {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(6px);
+  text-decoration: none;
+  color: var(--plum-ink);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.scroll-cue__arrow {
+  width: 20px;
+  height: 20px;
+  animation: gentleBounce 2.4s ease-in-out infinite;
+}
+
+.section-backdrop {
+  position: absolute;
+  inset: -4%;
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+  animation: ghibliBreeze 24s ease-in-out infinite alternate;
+}
+
+.section-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   SECTION 2: HER BEAUTIFUL MOMENTS (GHIBLI CHERRY BLOSSOM COAST + SNOWFALL)
+   ========================================================================== */
+.section--moments {
+  background-color: #FCE7F3;
+}
+
+.section-backdrop--moments {
+  background-image: url('../assets/decorations/sakura-ghibli-bg.jpg');
+}
+
+.section-backdrop--moments::after {
+  background: linear-gradient(180deg, rgba(255, 245, 248, 0.22) 0%, rgba(255, 255, 255, 0.08) 46%, rgba(255, 245, 248, 0.20) 100%);
+}
+
+.section--moments .sakura-branch {
+  display: none;
+}
+
+.section--moments .section-header {
+  width: fit-content;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0.65rem 2.15rem 0.8rem;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 12px 32px rgba(90, 62, 112, 0.14);
+}
+
+.fairy-garland--top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: clamp(56px, 8vh, 96px);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.scrapbook-trio {
+  display: grid;
+  grid-template-columns: 0.92fr 1.12fr 0.92fr;
+  align-items: center;
+  gap: clamp(1.25rem, 2.8vw, 2.6rem);
+  padding: 0.5rem 0.25rem;
+}
+
+/* Shared Photo Frame Foundations */
+.photo-frame {
+  position: relative;
+  margin: 0;
+  transition: transform 0.5s var(--ease-dreamy), box-shadow 0.5s var(--ease-dreamy);
+}
+
+.photo-frame__media {
+  position: relative;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+.photo-frame__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transition: transform 0.7s var(--ease-dreamy);
+}
+
+.photo-frame__caption {
+  margin-top: 0.75rem;
+  text-align: center;
+  color: var(--plum-ink);
+  line-height: 1.3;
+}
+
+.photo-frame__caption--script {
+  font-family: var(--font-script);
+  font-size: clamp(1.25rem, 1.8vw, 1.52rem);
+}
+
+.photo-frame__caption--editorial {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  font-weight: 500;
+}
+
+/* Photo 1: Polaroid with Washi Tape & Pressed Blossom */
+.photo-frame--polaroid {
+  background: var(--white);
+  padding: 14px 14px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--gold-border);
+  box-shadow: var(--shadow-card);
+  transform: rotate(-3deg) translateY(8px);
+}
+
+.photo-frame--polaroid .photo-frame__media {
+  aspect-ratio: 3 / 4;
+  border-radius: 3px;
+}
+
+.washi-tape {
+  position: absolute;
+  height: 22px;
+  width: 68px;
+  background: rgba(233, 213, 255, 0.78);
+  border-left: 1px dashed rgba(200, 157, 84, 0.55);
+  border-right: 1px dashed rgba(200, 157, 84, 0.55);
+  box-shadow: 0 2px 6px rgba(90, 62, 112, 0.1);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.washi-tape--left {
+  top: -10px;
+  left: 16px;
+  transform: rotate(-16deg);
+  background: rgba(251, 207, 232, 0.85);
+}
+
+.washi-tape--right {
+  top: -9px;
+  right: 16px;
+  transform: rotate(14deg);
+}
+
+.washi-tape--top {
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(191, 219, 254, 0.86);
+}
+
+.pressed-flower--polaroid {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  bottom: -16px;
+  right: -14px;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 10px rgba(90, 62, 112, 0.16));
+}
+
+/* Photo 2: Centerpiece Princess Arch Frame with Crown & Butterfly */
+.photo-frame--arch {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 16px 16px 20px;
+  border-radius: 170px 170px 22px 22px;
+  border: 1.5px solid var(--gold-border);
+  box-shadow: var(--shadow-card);
+}
+
+.photo-frame--arch::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 164px 164px 16px 16px;
+  border: 1px solid rgba(182, 154, 232, 0.42);
+  pointer-events: none;
+}
+
+.arch-crown {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 88px;
+  height: auto;
+  z-index: 6;
+  filter: drop-shadow(0 6px 14px rgba(154, 107, 30, 0.3));
+  pointer-events: none;
+}
+
+.photo-frame__media--arch {
+  aspect-ratio: 3 / 4;
+  border-radius: 156px 156px 14px 14px;
+}
+
+.butterfly--perched {
+  top: 4px;
+  right: 13%;
+  width: 40px;
+  z-index: 6;
+  transform: rotate(12deg);
+}
+
+/* Photo 3: Soft Oval Scrapbook Frame with Golden Star Seal */
+.photo-frame--oval {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 15px 15px 18px;
+  border-radius: 44px;
+  border: 1.5px solid rgba(182, 154, 232, 0.48);
+  box-shadow: var(--shadow-card);
+  transform: rotate(2.8deg) translateY(-6px);
+}
+
+.photo-frame__media--oval {
+  aspect-ratio: 3 / 4;
+  border-radius: 34px;
+}
+
+.ribbon-corner {
+  position: absolute;
+  top: -8px;
+  right: 24px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--white), var(--lantern-gold));
+  border: 1.5px solid var(--royal-gold);
+  box-shadow: 0 4px 12px rgba(200, 157, 84, 0.25);
+  z-index: 4;
+}
+
+.ribbon-corner::after {
+  content: "✦";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 0.82rem;
+  color: var(--plum-ink);
+}
+
+@media (hover: hover) {
+  .photo-frame--polaroid.reveal-item.is-visible:hover,
+  .photo-frame--polaroid:hover {
+    transform: rotate(-1deg) translateY(-6px);
+    box-shadow: var(--shadow-hover);
+  }
+  .photo-frame--arch.reveal-item.is-visible:hover,
+  .photo-frame--arch:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+  }
+  .photo-frame--oval.reveal-item.is-visible:hover,
+  .photo-frame--oval:hover {
+    transform: rotate(1deg) translateY(-10px);
+    box-shadow: var(--shadow-hover);
+  }
+  .photo-frame:hover .photo-frame__media img {
+    transform: scale(1.035);
+  }
+}
+
+/* ==========================================================================
+   SECTION 3: A LITTLE MORE MAGIC (GHIBLI LAVENDER MEADOW + SNOWFALL)
+   ========================================================================== */
+.section--magic {
+  background-color: var(--lavender);
+  padding-bottom: clamp(3.5rem, 6vh, 5.2rem);
+}
+
+.section-backdrop--magic {
+  background-image: url('../assets/decorations/magic-lavender-bg.jpg');
+  animation-direction: alternate-reverse;
+}
+
+.section-backdrop--magic::after {
+  background: linear-gradient(180deg, rgba(235, 242, 255, 0.16) 0%, rgba(233, 213, 255, 0.10) 50%, rgba(252, 231, 243, 0.20) 100%);
+}
+
+.magic-spread {
+  display: grid;
+  grid-template-columns: 0.96fr 1.04fr;
+  align-items: center;
+  gap: clamp(1.75rem, 4vw, 3.75rem);
+}
+
+.magic-photos {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  padding: 0.75rem 0.25rem;
+}
+
+.trail-ribbon {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Photo 4: Scalloped Vintage Stamp Frame */
+.photo-frame--stamp {
+  z-index: 2;
+  background: var(--white);
+  padding: 13px 13px 16px;
+  border-radius: 16px;
+  border: 2px dashed rgba(200, 157, 84, 0.62);
+  box-shadow: var(--shadow-card);
+  transform: rotate(-2.5deg) translateY(-14px);
+}
+
+.photo-frame--stamp .photo-frame__media {
+  aspect-ratio: 3 / 4;
+  border-radius: 10px;
+}
+
+/* Photo 5: Portrait Locket / Cameo Oval Frame */
+.photo-frame--cameo {
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 14px 14px 18px;
+  border-radius: 999px 999px 26px 26px;
+  border: 1.5px solid var(--gold-border);
+  box-shadow: var(--shadow-card);
+  transform: rotate(2.4deg) translateY(20px);
+}
+
+.photo-frame__media--cameo {
+  aspect-ratio: 3 / 3.85;
+  border-radius: 50%;
+  border: 3px solid var(--cream);
+}
+
+@media (hover: hover) {
+  .photo-frame--stamp.reveal-item.is-visible:hover,
+  .photo-frame--stamp:hover {
+    transform: rotate(-0.5deg) translateY(-20px);
+    box-shadow: var(--shadow-hover);
+  }
+  .photo-frame--cameo.reveal-item.is-visible:hover,
+  .photo-frame--cameo:hover {
+    transform: rotate(0.5deg) translateY(12px);
+    box-shadow: var(--shadow-hover);
+  }
+}
+
+/* Storybook Letter Card & Golden-Seal Envelope */
+.letter-card {
+  position: relative;
+  padding: clamp(1.25rem, 2.3vh, 1.85rem) clamp(1.45rem, 2.8vw, 2.2rem);
+  border-radius: 28px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.90) 0%, rgba(255, 241, 214, 0.84) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-card), inset 0 0 0 1px rgba(200, 157, 84, 0.25);
+}
+
+.letter-card__header {
+  margin-bottom: 0.55rem;
+}
+
+.letter-card__salutation {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-script);
+  font-size: clamp(1.45rem, 2.1vw, 1.85rem);
+  color: var(--plum-ink);
+}
+
+.letter-card__body {
+  font-size: clamp(0.89rem, 1.06vw, 0.96rem);
+  line-height: 1.52;
+  color: var(--mauve-soft);
+}
+
+.letter-card__body p {
+  margin: 0 0 0.5rem;
+}
+
+.letter-card__body p:first-child::first-letter {
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  font-weight: 600;
+  line-height: 0.88;
+  float: left;
+  margin: 0.08rem 0.4rem 0 0;
+  color: var(--plum-ink);
+}
+
+.letter-card__signoff {
+  margin: 0.55rem 0 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  color: var(--mauve-muted);
+}
+
+.letter-card__signature {
+  font-family: var(--font-script);
+  font-size: 1.5rem;
+  color: var(--plum-ink);
+}
+
+/* Interactive Envelope Reveal */
+.envelope-wrap {
+  border-top: 1px dashed rgba(200, 157, 84, 0.5);
+  padding-top: 0.75rem;
+}
+
+.envelope-card {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.68rem 1rem;
+  border-radius: 16px;
+  border: 1px solid var(--gold-border);
+  background: linear-gradient(135deg, rgba(252, 231, 243, 0.88), rgba(233, 213, 255, 0.78));
+  cursor: pointer;
+  text-align: left;
+  overflow: hidden;
+  transition: transform 0.3s var(--ease-dreamy), box-shadow 0.3s var(--ease-dreamy);
+}
+
+.envelope-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(90, 62, 112, 0.15);
+}
+
+.envelope-card__flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: linear-gradient(180deg, rgba(200, 157, 84, 0.22), transparent);
+  transform-origin: top center;
+  transition: transform 0.45s var(--ease-dreamy);
+}
+
+.envelope-card.is-open .envelope-card__flap {
+  transform: scaleY(-1);
+}
+
+.envelope-card__seal {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  transition: transform 0.45s var(--ease-dreamy);
+}
+
+.envelope-card.is-open .envelope-card__seal {
+  transform: rotate(12deg) scale(1.06);
+}
+
+.envelope-card__prompt {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--plum-ink);
+}
+
+.secret-note {
+  margin-top: 0.55rem;
+  padding: 0.72rem 1rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--gold-border);
+  box-shadow: 0 8px 20px rgba(90, 62, 112, 0.08);
+  animation: noteUnfold 0.55s var(--ease-dreamy) both;
+}
+
+.secret-note__text {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--plum-ink);
+}
+
+@keyframes noteUnfold {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==========================================================================
+   SECTION 4: THE GRAND FINALE (GHIBLI SAKURA TREE HILLTOP + WISHES)
+   ========================================================================== */
+.section--finale {
+  background-color: #FFF5F8;
+  text-align: center;
+}
+
+.section-backdrop--finale {
+  background-image: url('../assets/decorations/finale-sakura-tree-bg.jpg');
+}
+
+.section-backdrop--finale::after {
+  background:
+    radial-gradient(circle at 54% 48%, rgba(255, 251, 235, 0.58) 0%, rgba(255, 245, 248, 0.22) 52%, transparent 82%),
+    linear-gradient(180deg, rgba(255, 248, 252, 0.22) 0%, rgba(255, 255, 255, 0.12) 50%, rgba(255, 251, 235, 0.34) 100%);
+}
+
+.section--finale .sakura-branch {
+  display: none;
+}
+
+.section--finale .section-eyebrow {
+  padding: 0.2rem 1.1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(8px);
+}
+
+.finale-confetti {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.balloons {
+  position: absolute;
+  width: clamp(92px, 11vw, 136px);
+  height: auto;
+  pointer-events: none;
+  opacity: 0.94;
+  filter: drop-shadow(0 12px 24px rgba(90, 62, 112, 0.14));
+}
+
+.balloons--left {
+  top: 18%;
+  left: 6%;
+  animation: driftFloat 9s ease-in-out infinite;
+}
+
+.balloons--right {
+  top: 20%;
+  right: 6%;
+  animation: driftFloat 9.6s ease-in-out infinite reverse;
+}
+
+.finale-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.32rem, 1vh, 0.7rem);
+}
+
+.cake-stage {
+  position: relative;
+  border: 0;
+  background: transparent;
+  padding: 0.15rem 0.5rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.35s var(--ease-dreamy);
+}
+
+.cake-stage:hover {
+  transform: translateY(-4px);
+}
+
+.cake-aura {
+  position: absolute;
+  top: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(230px, 34vw, 350px);
+  height: clamp(230px, 34vw, 350px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 251, 235, 0.96) 0%, rgba(253, 230, 138, 0.52) 50%, transparent 75%);
+  filter: blur(14px);
+  pointer-events: none;
+}
+
+.cake-wish-ring {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(253, 230, 138, 0.9);
+  box-shadow: 0 0 24px rgba(253, 230, 138, 0.75), inset 0 0 18px rgba(251, 207, 232, 0.65);
+  transform: translate(-50%, -50%) scale(0.5);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cake-stage.is-wished .cake-wish-ring {
+  animation: wishRingExpand 1.05s var(--ease-dreamy) forwards;
+}
+
+.cake-stage.is-wished .candle-flame {
+  animation: wishFlameFlare 0.75s ease-in-out 2 alternate, candleFlicker 1.9s ease-in-out infinite alternate;
+}
+
+.birthday-cake {
+  position: relative;
+  z-index: 2;
+  width: clamp(265px, 33vw, 375px);
+  height: auto;
+  filter: drop-shadow(0 20px 38px rgba(90, 62, 112, 0.22));
+}
+
+.candle-flame {
+  transform-origin: center bottom;
+  animation: candleFlicker 1.9s ease-in-out infinite alternate;
+}
+
+.candle--2 .candle-flame { animation-delay: 0.25s; }
+.candle--3 .candle-flame { animation-delay: 0.45s; }
+.candle--4 .candle-flame { animation-delay: 0.15s; }
+.candle--5 .candle-flame { animation-delay: 0.6s; }
+
+.candle-halo {
+  animation: haloPulse 2.4s ease-in-out infinite alternate;
+}
+
+.cake-hint-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: 0.35rem;
+  padding: 0.62rem 1.75rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #A87FE0 0%, #8057B3 48%, #5A3E70 100%);
+  border: 2.5px solid #FDE68A;
+  box-shadow: 0 14px 32px rgba(90, 62, 112, 0.34), 0 0 28px rgba(253, 230, 138, 0.85);
+  overflow: hidden;
+  animation: ctaBeacon 2.2s ease-in-out infinite;
+  transition: transform 0.3s var(--ease-dreamy), box-shadow 0.3s var(--ease-dreamy);
+}
+
+.cake-hint-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 251, 235, 0.34) 50%, transparent 75%);
+  transform: translateX(-120%);
+  animation: hintShimmer 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.cake-hint {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2.2vw, 1.56rem);
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  color: var(--white);
+  text-shadow: 0 2px 6px rgba(45, 25, 62, 0.45);
+}
+
+.cake-pointer {
+  position: relative;
+  z-index: 2;
+  width: clamp(22px, 2.4vw, 28px);
+  height: clamp(22px, 2.4vw, 28px);
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 8px rgba(253, 230, 138, 0.9));
+  animation: pointerUpBounce 1.15s ease-in-out infinite;
+}
+
+.cake-pointer--right {
+  animation-delay: 0.18s;
+}
+
+.cake-stage:hover .cake-hint-wrap {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 18px 36px rgba(90, 62, 112, 0.42), 0 0 34px rgba(253, 230, 138, 0.95);
+}
+
+.wish-blessing {
+  margin: 0.1rem auto 0;
+  max-width: 580px;
+  padding: 0.48rem 1.25rem;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(255, 251, 235, 0.95), rgba(252, 231, 243, 0.93));
+  border: 1.5px solid var(--gold-border);
+  font-family: var(--font-display);
+  font-size: clamp(1.04rem, 1.48vw, 1.2rem);
+  font-weight: 600;
+  color: var(--plum-ink);
+  box-shadow: 0 10px 26px rgba(90, 62, 112, 0.13);
+  animation: noteUnfold 0.55s var(--ease-dreamy) both;
+}
+
+.finale-copy {
+  max-width: 660px;
+  padding: 0.52rem 1.5rem 0.72rem;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow: 0 12px 32px rgba(90, 62, 112, 0.12);
+}
+
+.finale-title {
+  margin: 0 0 0.45rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.08rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.2vw, 3.35rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--plum-ink);
+}
+
+.finale-title__name {
+  display: block;
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(3rem, 5.6vw, 4.5rem);
+  line-height: 1.12;
+  margin-left: 0;
+  padding: 0 0.15em;
+}
+
+.finale-message {
+  margin: 0 auto 1.05rem;
+  max-width: 560px;
+  font-size: clamp(1.04rem, 1.55vw, 1.18rem);
+  color: var(--mauve-soft);
+}
+
+.finale-closing {
+  display: inline-block;
+  margin: 0;
+  padding: 0.42rem 1.35rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.74);
+  border: 1.5px solid var(--gold-border);
+  font-family: var(--font-script);
+  font-size: clamp(1.28rem, 4.8vw, 2.05rem);
+  color: var(--plum-ink);
+  box-shadow: 0 8px 22px rgba(90, 62, 112, 0.1);
+}
+
+/* ==========================================================================
+   SCROLL-TRIGGERED REVEALS & KEYFRAMES
+   ========================================================================== */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.85s var(--ease-dreamy), transform 0.85s var(--ease-dreamy);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.photo-frame--polaroid.reveal-item {
+  transform: translateY(24px) rotate(-3deg);
+}
+.photo-frame--polaroid.reveal-item.is-visible {
+  transform: rotate(-3deg) translateY(8px);
+}
+
+.photo-frame--oval.reveal-item {
+  transform: translateY(24px) rotate(2.8deg);
+}
+.photo-frame--oval.reveal-item.is-visible {
+  transform: rotate(2.8deg) translateY(-6px);
+}
+
+.photo-frame--stamp.reveal-item {
+  transform: translateY(24px) rotate(-2.5deg);
+}
+.photo-frame--stamp.reveal-item.is-visible {
+  transform: rotate(-2.5deg) translateY(-14px);
+}
+
+.photo-frame--cameo.reveal-item {
+  transform: translateY(24px) rotate(2.4deg);
+}
+.photo-frame--cameo.reveal-item.is-visible {
+  transform: rotate(2.4deg) translateY(20px);
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes gentleBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+@keyframes flutterLeft {
+  0%, 100% { transform: scaleX(1) rotate(0deg); }
+  50% { transform: scaleX(0.68) rotate(8deg); }
+}
+
+@keyframes flutterRight {
+  0%, 100% { transform: scaleX(1) rotate(0deg); }
+  50% { transform: scaleX(0.68) rotate(-8deg); }
+}
+
+@keyframes driftFloat {
+  0%, 100% { transform: translate(0, 0) rotate(-3deg); }
+  50% { transform: translate(10px, -14px) rotate(3deg); }
+}
+
+@keyframes lanternFloat {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50% { transform: translateY(-16px) rotate(2deg); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.4; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.22); }
+}
+
+@keyframes candleFlicker {
+  0% { transform: scale(1, 1) rotate(-2deg); }
+  50% { transform: scale(0.94, 1.07) rotate(2deg); }
+  100% { transform: scale(1.04, 0.96) rotate(-1deg); }
+}
+
+@keyframes haloPulse {
+  0% { opacity: 0.72; transform: scale(0.96); }
+  100% { opacity: 1; transform: scale(1.08); }
+}
+
+@keyframes birdFlap {
+  0% { transform: rotate(-10deg) scaleY(1); }
+  100% { transform: rotate(18deg) scaleY(0.76); }
+}
+
+@keyframes birdGlide {
+  0%, 100% { transform: translate(0, 0) rotate(-3deg); }
+  50% { transform: translate(16px, -12px) rotate(3deg); }
+}
+
+@keyframes petBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes tailWag {
+  0% { transform: rotate(-14deg); }
+  100% { transform: rotate(16deg); }
+}
+
+@keyframes tailSway {
+  0% { transform: rotate(-7deg); }
+  100% { transform: rotate(9deg); }
+}
+
+@keyframes branchSway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(1.4deg); }
+}
+
+@keyframes wishRingExpand {
+  0% {
+    transform: translate(-50%, -50%) scale(0.45);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.65);
+    opacity: 0;
+  }
+}
+
+@keyframes wishFlameFlare {
+  0% { transform: scale(1, 1); filter: brightness(1); }
+  100% { transform: scale(1.25, 1.35); filter: brightness(1.3); }
+}
+
+@keyframes ghibliBreeze {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.08) translate3d(-1.4%, -0.8%, 0);
+  }
+}
+
+@keyframes ctaBeacon {
+  0%, 100% {
+    box-shadow: 0 12px 28px rgba(90, 62, 112, 0.30), 0 0 20px rgba(253, 230, 138, 0.62);
+  }
+  50% {
+    box-shadow: 0 16px 36px rgba(90, 62, 112, 0.42), 0 0 38px rgba(253, 230, 138, 0.96);
+  }
+}
+
+@keyframes pointerUpBounce {
+  0%, 100% { transform: translateY(2px); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes hintShimmer {
+  0%, 60% { transform: translateX(-120%); }
+  100% { transform: translateX(130%); }
+}
+
+/* ==========================================================================
+   DESKTOP VIEWPORT FIT (~3 FULL SCROLLS FOR 4 SECTIONS)
+   ========================================================================== */
+@media (min-width: 1024px) and (min-height: 740px) {
+  .section {
+    height: 100vh;
+    padding: 2rem 2.5rem;
+  }
+
+  .section--moments .container {
+    max-width: 1120px;
+  }
+
+  .photo-frame--polaroid .photo-frame__media {
+    max-height: 44vh;
+  }
+
+  .photo-frame__media--arch {
+    max-height: 49vh;
+  }
+
+  .photo-frame__media--oval {
+    max-height: 44vh;
+  }
+
+  .photo-frame--stamp .photo-frame__media {
+    max-height: 39vh;
+  }
+
+  .photo-frame__media--cameo {
+    max-height: 38vh;
+  }
+}
+
+/* ==========================================================================
+   TABLET & MOBILE RESPONSIVENESS
+   ========================================================================== */
+@media (max-width: 1023px) {
+  .section {
+    height: auto;
+    min-height: 100svh;
+    padding: 3.5rem 1.35rem;
+  }
+
+  .scrapbook-trio {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+
+  .photo-frame--arch {
+    grid-column: 1 / -1;
+    max-width: 380px;
+    justify-self: center;
+    order: -1;
+  }
+
+  .magic-spread {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .magic-photos {
+    max-width: 560px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .lantern--hero-left { left: 4%; top: 13%; }
+  .lantern--hero-right { right: 4%; top: 15%; }
+  .balloons { width: 84px; opacity: 0.78; }
+  .balloons--left { left: 2%; top: 10%; }
+  .balloons--right { right: 2%; top: 12%; }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 2.75rem max(1rem, env(safe-area-inset-right)) 3.25rem max(1rem, env(safe-area-inset-left));
+  }
+
+  .section--entrance {
+    padding-bottom: calc(4.8rem + env(safe-area-inset-bottom));
+  }
+
+  .scroll-cue {
+    bottom: max(0.95rem, env(safe-area-inset-bottom));
+  }
+
+  .section-backdrop--entrance {
+    background-position: 22% center;
+  }
+
+  .butterfly--1 { top: 11%; left: 10%; }
+  .butterfly--2 { top: 12%; right: 10%; }
+  .lantern--moments,
+  .lantern--magic-left,
+  .lantern--magic-right {
+    width: 32px;
+    opacity: 0.85;
+  }
+
+  .sakura-branch {
+    width: 132px;
+    opacity: 0.88;
+  }
+
+  .section--moments {
+    padding-top: 2.75rem;
+  }
+
+  .section--moments .section-title {
+    font-size: clamp(1.62rem, 6.2vw, 2.15rem);
+  }
+
+  .section--magic {
+    padding-top: 3.75rem;
+    padding-bottom: calc(4.8rem + env(safe-area-inset-bottom));
+  }
+
+  .section--finale {
+    padding-bottom: calc(4.6rem + env(safe-area-inset-bottom));
+  }
+
+  .section-backdrop--finale {
+    background-position: 28% center;
+  }
+
+  .section--moments .section-header {
+    padding: 0.55rem 1.15rem 0.7rem;
+  }
+
+  .birthday-cake {
+    width: clamp(210px, 56vw, 275px);
+  }
+
+  .cake-hint-wrap {
+    padding: 0.5rem 1rem;
+    gap: 0.45rem;
+    max-width: 100%;
+  }
+
+  .cake-hint {
+    font-size: clamp(1.02rem, 4.2vw, 1.24rem);
+  }
+
+  .finale-copy {
+    padding: 0.65rem 1.05rem 0.85rem;
+  }
+
+  .finale-title {
+    font-size: clamp(1.95rem, 7vw, 2.6rem);
+  }
+
+  .finale-title__name {
+    font-size: clamp(2.55rem, 9.5vw, 3.35rem);
+  }
+
+  .bird--hero {
+    top: 12%;
+    right: 14%;
+    width: 38px;
+  }
+
+  .bird--sakura,
+  .bird--magic {
+    width: 36px;
+  }
+
+  .pet-companion {
+    width: 72px;
+    bottom: 8px;
+  }
+
+  .pet-companion--puppy {
+    left: 10px;
+  }
+
+  .pet-companion--kitten {
+    right: 68px;
+  }
+
+  .balloons {
+    width: 68px;
+    opacity: 0.72;
+  }
+
+  .hero-card {
+    padding: 1.75rem 1.2rem;
+    border-radius: 26px;
+  }
+
+  .scrapbook-trio {
+    grid-template-columns: 1fr;
+    max-width: 340px;
+    margin: 0 auto;
+    gap: 2rem;
+  }
+
+  .photo-frame--polaroid.reveal-item.is-visible {
+    transform: rotate(-1.5deg);
+  }
+  .photo-frame--oval.reveal-item.is-visible {
+    transform: rotate(1.5deg);
+  }
+
+  .magic-photos {
+    grid-template-columns: 1fr;
+    max-width: 330px;
+    gap: 2rem;
+  }
+
+  .trail-ribbon {
+    display: none;
+  }
+
+  .photo-frame--stamp.reveal-item.is-visible {
+    transform: rotate(-1.2deg);
+  }
+  .photo-frame--cameo.reveal-item.is-visible {
+    transform: rotate(1.2deg);
+  }
+
+  .music-toggle {
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    width: 48px;
+    height: 48px;
+  }
+}
+
+/* Compact Android (360px) & iPhone SE (375px) */
+@media (max-width: 380px) {
+  .hero-card {
+    padding: 1.35rem 0.95rem;
+  }
+
+  .princess-tiara {
+    width: 100px;
+  }
+
+  .hero-name {
+    font-size: clamp(2.9rem, 11vw, 3.6rem);
+  }
+
+  .letter-card {
+    padding: 1.2rem 1rem;
+  }
+}
+
+/* Mobile Landscape Optimization (iOS & Android) */
+@media (max-height: 540px) and (orientation: landscape) {
+  .section {
+    height: auto;
+    min-height: 100svh;
+    padding: 1.4rem max(1.5rem, env(safe-area-inset-right)) 2rem max(1.5rem, env(safe-area-inset-left));
+  }
+
+  .hero-card {
+    padding: 1rem 1.75rem 1.15rem;
+    max-width: 560px;
+  }
+
+  .princess-tiara {
+    width: 76px;
+    margin-bottom: 0.2rem;
+  }
+
+  .hero-eyebrow {
+    margin-bottom: 0.35rem;
+    padding: 0.2rem 0.9rem;
+    font-size: 1.15rem;
+  }
+
+  .hero-greeting {
+    font-size: 1.5rem;
+  }
+
+  .hero-name {
+    font-size: 2.35rem;
+  }
+
+  .hero-divider {
+    margin: 0.25rem auto 0.45rem;
+  }
+
+  .hero-subtitle {
+    margin-bottom: 0.75rem;
+    font-size: 0.88rem;
+  }
+
+  .hero-cta {
+    padding: 0.58rem 1.4rem;
+    font-size: 0.88rem;
+  }
+
+  .scroll-cue {
+    display: none;
+  }
+
+  .scrapbook-trio {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .photo-frame--arch {
+    grid-column: auto;
+    order: 0;
+    max-width: none;
+  }
+
+  .magic-spread {
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 1.5rem;
+  }
+}
+
+/* ==========================================================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-card,
+  .section-backdrop,
+  .scroll-cue__arrow,
+  .butterfly,
+  .butterfly .wing,
+  .bird,
+  .bird__wing,
+  .pet-companion,
+  .pet__tail,
+  .sakura-branch,
+  .lantern,
+  .balloons,
+  .sparkle-star,
+  .candle-flame,
+  .candle-halo,
+  .cake-hint-wrap,
+  .cake-hint-wrap::before,
+  .cake-pointer,
+  .music-toggle__ring {
+    animation: none !important;
+  }
+
+  .snowfall-sky {
+    display: none;
+  }
+
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

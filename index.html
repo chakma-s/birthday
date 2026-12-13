@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FCE7F3">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="description" content="A dreamy Pixar-inspired princess and Japanese sakura birthday surprise crafted with love, memories, and music.">
+  <title>Happy Birthday — A Little Surprise For You</title>
+  <link rel="icon" type="image/svg+xml" href="assets/decorations/favicon.svg">
+
+  <!-- Elegant Editorial & Handwritten Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=DM+Sans:ital,wght@0,400;0,500;1,400&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Ambient Fairy-Dust & Golden Sparkle Particle Layer -->
+  <div class="ambient-sky" aria-hidden="true">
+    <canvas id="ambient-particles"></canvas>
+  </div>
+
+  <!-- Scroll-Activated Japanese Sakura & Animated Snowfall Layer (Sections 2-4) -->
+  <div class="snowfall-sky" id="snowfall-sky" aria-hidden="true">
+    <canvas id="scroll-snowfall"></canvas>
+  </div>
+
+  <!-- Fixed Circular Music Toggle (Bottom-Right) -->
+  <button
+    id="music-toggle"
+    class="music-toggle"
+    type="button"
+    aria-label="Toggle background music"
+    aria-pressed="false"
+    title="Background Music"
+  >
+    <span class="music-toggle__ring" aria-hidden="true"></span>
+    <svg class="music-toggle__icon music-toggle__icon--on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 18V5l12-2v13"/>
+      <circle cx="6" cy="18" r="3"/>
+      <circle cx="18" cy="16" r="3"/>
+    </svg>
+    <svg class="music-toggle__icon music-toggle__icon--off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 18V5l12-2v13"/>
+      <circle cx="6" cy="18" r="3"/>
+      <circle cx="18" cy="16" r="3"/>
+      <line x1="3" y1="3" x2="21" y2="21"/>
+    </svg>
+  </button>
+
+  <main id="storybook">
+    <!-- =====================================================================
+         SECTION 1: THE GRAND ENTRANCE (PRINCESS SKY, CASTLE & ANIMATED PETS)
+         ===================================================================== -->
+    <section id="entrance" class="section section--entrance" aria-label="The Grand Entrance">
+      <div class="section-backdrop section-backdrop--entrance" aria-hidden="true"></div>
+      <!-- Shared SVG Gradients & Reusable Sakura Blossom Definition -->
+      <svg class="svg-defs" width="0" height="0" aria-hidden="true">
+        <defs>
+          <radialGradient id="lanternGlow1" cx="50%" cy="55%" r="55%">
+            <stop offset="0%" stop-color="#FFFBEB"/>
+            <stop offset="50%" stop-color="#FDE68A"/>
+            <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.65"/>
+          </radialGradient>
+          <g id="sakura-flower">
+            <path d="M0,-12 C4,-12 7,-7 5,-2 C3,0 0,0 0,0 C0,0 -3,0 -5,-2 C-7,-7 -4,-12 0,-12 Z" fill="#FBCFE8" stroke="#F472B6" stroke-width="0.6"/>
+            <path d="M0,-12 C4,-12 7,-7 5,-2 C3,0 0,0 0,0 C0,0 -3,0 -5,-2 C-7,-7 -4,-12 0,-12 Z" transform="rotate(72)" fill="#FCE7F3" stroke="#F472B6" stroke-width="0.6"/>
+            <path d="M0,-12 C4,-12 7,-7 5,-2 C3,0 0,0 0,0 C0,0 -3,0 -5,-2 C-7,-7 -4,-12 0,-12 Z" transform="rotate(144)" fill="#FBCFE8" stroke="#F472B6" stroke-width="0.6"/>
+            <path d="M0,-12 C4,-12 7,-7 5,-2 C3,0 0,0 0,0 C0,0 -3,0 -5,-2 C-7,-7 -4,-12 0,-12 Z" transform="rotate(216)" fill="#FFFFFF" stroke="#F472B6" stroke-width="0.6"/>
+            <path d="M0,-12 C4,-12 7,-7 5,-2 C3,0 0,0 0,0 C0,0 -3,0 -5,-2 C-7,-7 -4,-12 0,-12 Z" transform="rotate(288)" fill="#FCE7F3" stroke="#F472B6" stroke-width="0.6"/>
+            <circle cx="0" cy="0" r="2.6" fill="#FDE68A"/>
+          </g>
+
+          <!-- Realistic Jewel-Encrusted Royal Princess Tiara -->
+          <linearGradient id="tiaraGoldBand" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#9A6B1D"/>
+            <stop offset="20%" stop-color="#E7BE61"/>
+            <stop offset="50%" stop-color="#FFF5CC"/>
+            <stop offset="80%" stop-color="#DEB04E"/>
+            <stop offset="100%" stop-color="#8C5D15"/>
+          </linearGradient>
+          <linearGradient id="tiaraGoldScroll" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#FFF7D6"/>
+            <stop offset="45%" stop-color="#E6BA58"/>
+            <stop offset="100%" stop-color="#9E6F20"/>
+          </linearGradient>
+          <radialGradient id="tiaraPearl" cx="35%" cy="32%" r="65%">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="60%" stop-color="#FFF5E6"/>
+            <stop offset="100%" stop-color="#D7C7E3"/>
+          </radialGradient>
+          <radialGradient id="tiaraRuby" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#FFE4F4"/>
+            <stop offset="45%" stop-color="#F472B6"/>
+            <stop offset="100%" stop-color="#9D174D"/>
+          </radialGradient>
+          <radialGradient id="tiaraAmethyst" cx="35%" cy="28%" r="72%">
+            <stop offset="0%" stop-color="#FAF5FF"/>
+            <stop offset="45%" stop-color="#C084FC"/>
+            <stop offset="100%" stop-color="#6B21A8"/>
+          </radialGradient>
+          <radialGradient id="tiaraSapphire" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#EFF6FF"/>
+            <stop offset="48%" stop-color="#60A5FA"/>
+            <stop offset="100%" stop-color="#1E40AF"/>
+          </radialGradient>
+          <g id="royal-tiara-art">
+            <!-- Soft Golden Shadow Base -->
+            <path d="M22 76 Q90 89 158 76 L154 83 Q90 95 26 83 Z" fill="rgba(120, 78, 22, 0.22)"/>
+
+            <!-- Back Openwork Arch & Delicate Filigree Scrolls -->
+            <path d="M26 75 C22 57, 17 44, 15 36 C25 46, 33 57, 39 72" stroke="url(#tiaraGoldScroll)" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <path d="M154 75 C158 57, 163 44, 165 36 C155 46, 147 57, 141 72" stroke="url(#tiaraGoldScroll)" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+            <path d="M36 74 C36 52, 46 34, 52 24 C56 38, 63 54, 68 70" stroke="url(#tiaraGoldScroll)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M144 74 C144 52, 134 34, 128 24 C124 38, 117 54, 112 70" stroke="url(#tiaraGoldScroll)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+            <!-- Swirling Heart/Scroll Loops -->
+            <path d="M40 72 C42 56, 56 50, 62 60 C65 65, 59 71, 53 68" stroke="url(#tiaraGoldScroll)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+            <path d="M140 72 C138 56, 124 50, 118 60 C115 65, 121 71, 127 68" stroke="url(#tiaraGoldScroll)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+            <path d="M65 70 C64 46, 75 26, 90 13 C105 26, 116 46, 115 70" stroke="url(#tiaraGoldScroll)" stroke-width="5" stroke-linejoin="round" fill="rgba(255, 245, 204, 0.25)"/>
+            <path d="M72 68 C73 50, 81 36, 90 27 C99 36, 107 50, 108 68" stroke="#FFF8DC" stroke-width="1.6" fill="none" opacity="0.85"/>
+
+            <!-- Sculpted Curved Base Band -->
+            <path d="M22 73 Q90 86 158 73 L154 81 Q90 93 26 81 Z" fill="url(#tiaraGoldBand)" stroke="#8A5A14" stroke-width="1.1"/>
+            <path d="M25 74.5 Q90 87 155 74.5" stroke="#FFF9E2" stroke-width="1.1" opacity="0.85" fill="none"/>
+
+            <!-- Pavé Band Diamonds -->
+            <g fill="#FFFFFF" stroke="#B68A32" stroke-width="0.6">
+              <circle cx="38" cy="79" r="2.1"/>
+              <circle cx="54" cy="81.5" r="2.3"/>
+              <circle cx="72" cy="83" r="2.5"/>
+              <circle cx="90" cy="83.6" r="2.8"/>
+              <circle cx="108" cy="83" r="2.5"/>
+              <circle cx="126" cy="81.5" r="2.3"/>
+              <circle cx="142" cy="79" r="2.1"/>
+            </g>
+
+            <!-- Center Faceted Royal Amethyst & Gold Bezel -->
+            <ellipse cx="90" cy="52" rx="11" ry="14" fill="url(#tiaraGoldScroll)" stroke="#8A5A14" stroke-width="1"/>
+            <ellipse cx="90" cy="52" rx="8.6" ry="11.5" fill="url(#tiaraAmethyst)"/>
+            <path d="M90 41.5 L95 49 L90 61 L85 49 Z" fill="rgba(255,255,255,0.22)"/>
+            <path d="M83 48 L97 48 L93 58 L87 58 Z" stroke="rgba(255,255,255,0.45)" stroke-width="0.7" fill="none"/>
+            <circle cx="86.5" cy="46.5" r="2" fill="#FFFFFF" opacity="0.9"/>
+
+            <!-- Flanking Rose-Quartz Teardrop Gems -->
+            <ellipse cx="53" cy="54" rx="6.2" ry="8.5" transform="rotate(-14 53 54)" fill="url(#tiaraGoldScroll)" stroke="#8A5A14" stroke-width="0.9"/>
+            <ellipse cx="53" cy="54" rx="4.5" ry="6.6" transform="rotate(-14 53 54)" fill="url(#tiaraRuby)"/>
+            <circle cx="51.2" cy="51.2" r="1.4" fill="#FFFFFF" opacity="0.9"/>
+
+            <ellipse cx="127" cy="54" rx="6.2" ry="8.5" transform="rotate(14 127 54)" fill="url(#tiaraGoldScroll)" stroke="#8A5A14" stroke-width="0.9"/>
+            <ellipse cx="127" cy="54" rx="4.5" ry="6.6" transform="rotate(14 127 54)" fill="url(#tiaraRuby)"/>
+            <circle cx="125.2" cy="51.2" r="1.4" fill="#FFFFFF" opacity="0.9"/>
+
+            <!-- Outer Sapphire Accents -->
+            <circle cx="31" cy="59" r="4.5" fill="url(#tiaraGoldScroll)" stroke="#8A5A14" stroke-width="0.8"/>
+            <circle cx="31" cy="59" r="3.1" fill="url(#tiaraSapphire)"/>
+            <circle cx="29.9" cy="57.9" r="0.9" fill="#FFFFFF"/>
+
+            <circle cx="149" cy="59" r="4.5" fill="url(#tiaraGoldScroll)" stroke="#8A5A14" stroke-width="0.8"/>
+            <circle cx="149" cy="59" r="3.1" fill="url(#tiaraSapphire)"/>
+            <circle cx="147.9" cy="57.9" r="0.9" fill="#FFFFFF"/>
+
+            <!-- Luminous Crown Pearls on Spires -->
+            <circle cx="90" cy="11" r="6" fill="url(#tiaraPearl)" stroke="#B68A32" stroke-width="0.9"/>
+            <circle cx="88" cy="9" r="1.7" fill="#FFFFFF"/>
+
+            <circle cx="52" cy="22" r="4.5" fill="url(#tiaraPearl)" stroke="#B68A32" stroke-width="0.8"/>
+            <circle cx="50.6" cy="20.6" r="1.2" fill="#FFFFFF"/>
+
+            <circle cx="128" cy="22" r="4.5" fill="url(#tiaraPearl)" stroke="#B68A32" stroke-width="0.8"/>
+            <circle cx="126.6" cy="20.6" r="1.2" fill="#FFFFFF"/>
+
+            <circle cx="15" cy="35" r="3.6" fill="url(#tiaraPearl)" stroke="#B68A32" stroke-width="0.8"/>
+            <circle cx="165" cy="35" r="3.6" fill="url(#tiaraPearl)" stroke="#B68A32" stroke-width="0.8"/>
+
+            <!-- Subtle Sparkle Glints -->
+            <path d="M90 22 L91.4 26.2 L95.5 27.5 L91.4 28.8 L90 33 L88.6 28.8 L84.5 27.5 L88.6 26.2 Z" fill="#FFFFFF" opacity="0.95"/>
+            <path d="M69 36 L70 38.8 L72.8 39.8 L70 40.8 L69 43.6 L68 40.8 L65.2 39.8 L68 38.8 Z" fill="#FFFBEB" opacity="0.9"/>
+            <path d="M111 36 L112 38.8 L114.8 39.8 L112 40.8 L111 43.6 L110 40.8 L107.2 39.8 L110 38.8 Z" fill="#FFFBEB" opacity="0.9"/>
+          </g>
+        </defs>
+      </svg>
+
+      <!-- Floating Tangled Lanterns, Butterflies, Songbirds & Sparkles -->
+      <div class="floating-decor" aria-hidden="true">
+        <span class="lantern lantern--hero-left">
+          <svg viewBox="0 0 56 76" fill="none">
+            <ellipse cx="28" cy="38" rx="22" ry="28" fill="#FDE68A" opacity="0.28"/>
+            <path d="M12 16 C18 9, 38 9, 44 16 L40 60 C34 64, 22 64, 16 60 Z" fill="url(#lanternGlow1)" stroke="#D97706" stroke-width="1.2" stroke-opacity="0.55"/>
+            <ellipse cx="28" cy="60" rx="12" ry="3.2" fill="#FFFBEB" stroke="#D97706" stroke-width="1" stroke-opacity="0.5"/>
+            <circle cx="28" cy="37" r="5" fill="#FFFBEB" opacity="0.85"/>
+          </svg>
+        </span>
+
+        <span class="lantern lantern--hero-right">
+          <svg viewBox="0 0 56 76" fill="none">
+            <ellipse cx="28" cy="38" rx="22" ry="28" fill="#FDE68A" opacity="0.24"/>
+            <path d="M14 18 C20 11, 36 11, 42 18 L38 58 C32 62, 24 62, 18 58 Z" fill="url(#lanternGlow1)" stroke="#D97706" stroke-width="1.2" stroke-opacity="0.5"/>
+            <ellipse cx="28" cy="58" rx="10" ry="2.8" fill="#FFFBEB" stroke="#D97706" stroke-width="1" stroke-opacity="0.45"/>
+            <circle cx="28" cy="37" r="4" fill="#FFFBEB" opacity="0.85"/>
+          </svg>
+        </span>
+
+        <!-- Animated Butterflies -->
+        <span class="butterfly butterfly--1">
+          <svg viewBox="0 0 48 40" fill="none">
+            <path class="wing wing--left" d="M24 20 C16 6, 4 8, 6 20 C8 28, 17 27, 24 22 Z" fill="#FCE7F3" stroke="#B69AE8" stroke-width="1.2"/>
+            <path class="wing wing--left" d="M24 22 C16 25, 10 35, 16 36 C21 37, 23 30, 24 23 Z" fill="#E9D5FF" stroke="#B69AE8" stroke-width="1.1"/>
+            <path class="wing wing--right" d="M24 20 C32 6, 44 8, 42 20 C40 28, 31 27, 24 22 Z" fill="#FCE7F3" stroke="#B69AE8" stroke-width="1.2"/>
+            <path class="wing wing--right" d="M24 22 C32 25, 38 35, 32 36 C27 37, 25 30, 24 23 Z" fill="#E9D5FF" stroke="#B69AE8" stroke-width="1.1"/>
+            <line x1="24" y1="14" x2="24" y2="28" stroke="#6B527F" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+
+        <span class="butterfly butterfly--2">
+          <svg viewBox="0 0 48 40" fill="none">
+            <path class="wing wing--left" d="M24 20 C16 6, 4 8, 6 20 C8 28, 17 27, 24 22 Z" fill="#DCEBFF" stroke="#B69AE8" stroke-width="1.2"/>
+            <path class="wing wing--left" d="M24 22 C16 25, 10 35, 16 36 C21 37, 23 30, 24 23 Z" fill="#FFF1D6" stroke="#B69AE8" stroke-width="1.1"/>
+            <path class="wing wing--right" d="M24 20 C32 6, 44 8, 42 20 C40 28, 31 27, 24 22 Z" fill="#DCEBFF" stroke="#B69AE8" stroke-width="1.2"/>
+            <path class="wing wing--right" d="M24 22 C32 25, 38 35, 32 36 C27 37, 25 30, 24 23 Z" fill="#FFF1D6" stroke="#B69AE8" stroke-width="1.1"/>
+            <line x1="24" y1="14" x2="24" y2="28" stroke="#6B527F" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+
+        <!-- Animated Cute Songbird -->
+        <span class="bird bird--hero">
+          <svg viewBox="0 0 56 44" fill="none">
+            <path class="bird__wing" d="M22 20 C15 8, 6 11, 10 21 C14 26, 21 25, 25 22 Z" fill="#BFDBFE" stroke="#6B527F" stroke-width="1.2"/>
+            <ellipse cx="28" cy="24" rx="12" ry="9.5" fill="#DCEBFF" stroke="#6B527F" stroke-width="1.2"/>
+            <circle cx="38" cy="19" r="6.5" fill="#DCEBFF" stroke="#6B527F" stroke-width="1.2"/>
+            <path d="M16 24 L8 20 L12 28 Z" fill="#93C5FD" stroke="#6B527F" stroke-width="1.1"/>
+            <path d="M44 19 L50 21 L44 23 Z" fill="#FDE68A" stroke="#C89D54" stroke-width="1"/>
+            <circle cx="40" cy="18" r="1.4" fill="#5A3E70"/>
+            <ellipse cx="37.5" cy="21" rx="2.1" ry="1.2" fill="#FBCFE8"/>
+          </svg>
+        </span>
+
+        <span class="sparkle-star sparkle-star--1">✦</span>
+        <span class="sparkle-star sparkle-star--2">✧</span>
+        <span class="sparkle-star sparkle-star--3">✦</span>
+        <span class="sparkle-star sparkle-star--4">✧</span>
+      </div>
+
+      <!-- Hero Content -->
+      <div class="hero-card">
+        <div class="hero-halo" aria-hidden="true"></div>
+
+        <!-- Realistic Jewel-Encrusted Royal Princess Tiara -->
+        <svg class="princess-tiara" viewBox="0 0 180 96" fill="none" aria-hidden="true">
+          <use href="#royal-tiara-art"/>
+        </svg>
+
+        <p class="hero-eyebrow" data-config="hero.eyebrow">A Little Surprise For You</p>
+
+        <h1 class="hero-title">
+          <span class="hero-greeting" data-config="hero.greeting">Happy Birthday,</span>
+          <span class="hero-name" data-config="name">Elena</span>
+        </h1>
+
+        <div class="hero-divider" aria-hidden="true">
+          <span class="hero-divider__line"></span>
+          <span class="hero-divider__gem">✦</span>
+          <span class="hero-divider__line"></span>
+        </div>
+
+        <p class="hero-subtitle" data-config="hero.subtitle">
+          May today wrap you in quiet magic, soft laughter, and every wish your heart keeps.
+        </p>
+
+        <a href="#moments" id="begin-surprise-btn" class="hero-cta">
+          <span class="hero-cta__spark" aria-hidden="true">✦</span>
+          <span data-config="hero.ctaLabel">Open Your Surprise</span>
+        </a>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <a href="#moments" class="scroll-cue" aria-label="Scroll to her beautiful moments">
+        <span class="scroll-cue__text" data-config="hero.scrollHint">Scroll gently</span>
+        <span class="scroll-cue__arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </span>
+      </a>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 2: HER BEAUTIFUL MOMENTS (JAPANESE SAKURA + SNOWFALL + PUPPY)
+         ===================================================================== -->
+    <section id="moments" class="section section--moments section--sakura" aria-label="Her Beautiful Moments">
+      <div class="section-backdrop section-backdrop--moments" aria-hidden="true"></div>
+      <!-- Japanese Sakura Cherry Blossom Hanging Branches -->
+      <svg class="sakura-branch sakura-branch--tl" viewBox="0 0 360 210" fill="none" aria-hidden="true">
+        <path d="M-12,18 C75,45 145,78 235,68 C275,64 305,74 334,92" stroke="#8C6B7A" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M95,52 C135,88 156,118 196,138" stroke="#8C6B7A" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M210,70 C240,36 276,24 308,22" stroke="#8C6B7A" stroke-width="3.2" stroke-linecap="round"/>
+        <g transform="translate(65,42) scale(1.25)"><use href="#sakura-flower"/></g>
+        <g transform="translate(122,64) scale(1.05) rotate(18)"><use href="#sakura-flower"/></g>
+        <g transform="translate(168,118) scale(1.15) rotate(-14)"><use href="#sakura-flower"/></g>
+        <g transform="translate(205,142) scale(0.9) rotate(25)"><use href="#sakura-flower"/></g>
+        <g transform="translate(244,68) scale(1.3) rotate(10)"><use href="#sakura-flower"/></g>
+        <g transform="translate(295,28) scale(1.0) rotate(-22)"><use href="#sakura-flower"/></g>
+        <g transform="translate(330,90) scale(1.1) rotate(32)"><use href="#sakura-flower"/></g>
+      </svg>
+
+      <svg class="sakura-branch sakura-branch--tr" viewBox="0 0 360 210" fill="none" aria-hidden="true">
+        <path d="M372,18 C285,45 215,78 125,68 C85,64 55,74 26,92" stroke="#8C6B7A" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M265,52 C225,88 204,118 164,138" stroke="#8C6B7A" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M150,70 C120,36 84,24 52,22" stroke="#8C6B7A" stroke-width="3.2" stroke-linecap="round"/>
+        <g transform="translate(295,42) scale(1.25)"><use href="#sakura-flower"/></g>
+        <g transform="translate(238,64) scale(1.05) rotate(-18)"><use href="#sakura-flower"/></g>
+        <g transform="translate(192,118) scale(1.15) rotate(14)"><use href="#sakura-flower"/></g>
+        <g transform="translate(155,142) scale(0.9) rotate(-25)"><use href="#sakura-flower"/></g>
+        <g transform="translate(116,68) scale(1.3) rotate(-10)"><use href="#sakura-flower"/></g>
+        <g transform="translate(65,28) scale(1.0) rotate(22)"><use href="#sakura-flower"/></g>
+        <g transform="translate(30,90) scale(1.1) rotate(-32)"><use href="#sakura-flower"/></g>
+      </svg>
+
+      <!-- Floating Sakura Bird & Butterfly -->
+      <div class="floating-decor" aria-hidden="true">
+        <span class="bird bird--sakura">
+          <svg viewBox="0 0 56 44" fill="none">
+            <path class="bird__wing" d="M22 20 C15 8, 6 11, 10 21 C14 26, 21 25, 25 22 Z" fill="#FBCFE8" stroke="#6B527F" stroke-width="1.2"/>
+            <ellipse cx="28" cy="24" rx="12" ry="9.5" fill="#FCE7F3" stroke="#6B527F" stroke-width="1.2"/>
+            <circle cx="38" cy="19" r="6.5" fill="#FCE7F3" stroke="#6B527F" stroke-width="1.2"/>
+            <path d="M16 24 L8 20 L12 28 Z" fill="#F9A8D4" stroke="#6B527F" stroke-width="1.1"/>
+            <path d="M44 19 L50 21 L44 23 Z" fill="#FDE68A" stroke="#C89D54" stroke-width="1"/>
+            <circle cx="40" cy="18" r="1.4" fill="#5A3E70"/>
+            <ellipse cx="37.5" cy="21" rx="2.1" ry="1.2" fill="#F472B6" opacity="0.5"/>
+          </svg>
+        </span>
+
+        <span class="butterfly butterfly--sakura">
+          <svg viewBox="0 0 48 40" fill="none">
+            <path class="wing wing--left" d="M24 20 C16 6, 4 8, 6 20 C8 28, 17 27, 24 22 Z" fill="#FCE7F3" stroke="#F472B6" stroke-width="1.1"/>
+            <path class="wing wing--left" d="M24 22 C16 25, 10 35, 16 36 C21 37, 23 30, 24 23 Z" fill="#FBCFE8" stroke="#F472B6" stroke-width="1.1"/>
+            <path class="wing wing--right" d="M24 20 C32 6, 44 8, 42 20 C40 28, 31 27, 24 22 Z" fill="#FCE7F3" stroke="#F472B6" stroke-width="1.1"/>
+            <path class="wing wing--right" d="M24 22 C32 25, 38 35, 32 36 C27 37, 25 30, 24 23 Z" fill="#FBCFE8" stroke="#F472B6" stroke-width="1.1"/>
+            <line x1="24" y1="14" x2="24" y2="28" stroke="#6B527F" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+      </div>
+
+      <div class="container">
+        <header class="section-header reveal-item">
+          <p class="section-eyebrow" data-config="momentsSection.eyebrow">Captured in Time</p>
+          <h2 class="section-title" data-config="momentsSection.title">Her Beautiful Moments</h2>
+        </header>
+
+        <div class="scrapbook-trio">
+          <!-- Photo 1: Polaroid with Washi Tape & Sakura Blossom -->
+          <figure class="photo-frame photo-frame--polaroid reveal-item" data-reveal-delay="100">
+            <span class="washi-tape washi-tape--left" aria-hidden="true"></span>
+            <span class="washi-tape washi-tape--right" aria-hidden="true"></span>
+            <div class="photo-frame__media">
+              <img
+                data-photo-index="0"
+                src="assets/images/img1.jpg"
+                alt="Birthday memory 1"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <figcaption class="photo-frame__caption photo-frame__caption--script" data-photo-caption="0">
+              Golden hour &amp; your brightest smile
+            </figcaption>
+            <svg class="pressed-flower pressed-flower--polaroid" viewBox="-16 -16 32 32" fill="none" aria-hidden="true">
+              <use href="#sakura-flower" transform="scale(1.25)"/>
+            </svg>
+          </figure>
+
+          <!-- Photo 2: Centerpiece Fairytale Arch Frame with Golden Crown & Butterfly -->
+          <figure class="photo-frame photo-frame--arch reveal-item" data-reveal-delay="220">
+            <svg class="arch-crown" viewBox="0 0 180 96" fill="none" aria-hidden="true">
+              <use href="#royal-tiara-art"/>
+            </svg>
+            <span class="butterfly butterfly--perched" aria-hidden="true">
+              <svg viewBox="0 0 48 40" fill="none">
+                <path class="wing wing--left" d="M24 20 C16 6, 4 8, 6 20 C8 28, 17 27, 24 22 Z" fill="#FFF1D6" stroke="#B69AE8" stroke-width="1.2"/>
+                <path class="wing wing--left" d="M24 22 C16 25, 10 35, 16 36 C21 37, 23 30, 24 23 Z" fill="#FCE7F3" stroke="#B69AE8" stroke-width="1.1"/>
+                <path class="wing wing--right" d="M24 20 C32 6, 44 8, 42 20 C40 28, 31 27, 24 22 Z" fill="#FFF1D6" stroke="#B69AE8" stroke-width="1.2"/>
+                <path class="wing wing--right" d="M24 22 C32 25, 38 35, 32 36 C27 37, 25 30, 24 23 Z" fill="#FCE7F3" stroke="#B69AE8" stroke-width="1.1"/>
+                <line x1="24" y1="14" x2="24" y2="28" stroke="#6B527F" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <div class="photo-frame__media photo-frame__media--arch">
+              <img
+                data-photo-index="1"
+                src="assets/images/img2.jpg"
+                alt="Birthday memory 2"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <figcaption class="photo-frame__caption photo-frame__caption--editorial" data-photo-caption="1">
+              Effortlessly radiant, always you
+            </figcaption>
+          </figure>
+
+          <!-- Photo 3: Soft Pill / Oval Frame with Star Seal -->
+          <figure class="photo-frame photo-frame--oval reveal-item" data-reveal-delay="340">
+            <span class="ribbon-corner" aria-hidden="true"></span>
+            <div class="photo-frame__media photo-frame__media--oval">
+              <img
+                data-photo-index="2"
+                src="assets/images/img3.jpg"
+                alt="Birthday memory 3"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <figcaption class="photo-frame__caption photo-frame__caption--script" data-photo-caption="2">
+              Moments of pure, unhurried joy
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Animated Cute Puppy Peeking Over Snow-Sakura Clouds -->
+      <div class="pet-companion pet-companion--puppy" aria-hidden="true">
+        <svg viewBox="0 0 110 92" fill="none">
+          <!-- Wagging Tail -->
+          <path class="pet__tail" d="M22 68 Q8 54 16 44 Q24 50 28 66 Z" fill="#FDE68A" stroke="#8C6B7A" stroke-width="1.6" stroke-linejoin="round"/>
+          <!-- Body -->
+          <ellipse cx="52" cy="70" rx="28" ry="16" fill="#FFF1D6" stroke="#8C6B7A" stroke-width="1.6"/>
+          <!-- Floppy Ears -->
+          <ellipse cx="32" cy="44" rx="10" ry="17" transform="rotate(18 32 44)" fill="#FDE68A" stroke="#8C6B7A" stroke-width="1.6"/>
+          <ellipse cx="76" cy="44" rx="10" ry="17" transform="rotate(-18 76 44)" fill="#FDE68A" stroke="#8C6B7A" stroke-width="1.6"/>
+          <!-- Head -->
+          <circle cx="54" cy="42" r="21" fill="#FFFBEB" stroke="#8C6B7A" stroke-width="1.6"/>
+          <!-- Baby-Blue Ribbon Bow -->
+          <path d="M58 22 L49 16 L49 26 Z" fill="#BFDBFE" stroke="#6B527F" stroke-width="1.2"/>
+          <path d="M58 22 L67 16 L67 26 Z" fill="#BFDBFE" stroke="#6B527F" stroke-width="1.2"/>
+          <circle cx="58" cy="22" r="2.6" fill="#FCE7F3" stroke="#6B527F" stroke-width="1"/>
+          <!-- Face -->
+          <circle cx="46" cy="41" r="2.7" fill="#5A3E70"/><circle cx="47" cy="40" r="0.9" fill="#FFFFFF"/>
+          <circle cx="62" cy="41" r="2.7" fill="#5A3E70"/><circle cx="63" cy="40" r="0.9" fill="#FFFFFF"/>
+          <ellipse cx="40" cy="47" rx="3.4" ry="2" fill="#FBCFE8"/>
+          <ellipse cx="68" cy="47" rx="3.4" ry="2" fill="#FBCFE8"/>
+          <ellipse cx="54" cy="46" rx="3.3" ry="2.4" fill="#6B527F"/>
+          <path d="M50 51 Q54 55 58 51" stroke="#6B527F" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Paws -->
+          <ellipse cx="40" cy="80" rx="8" ry="5" fill="#FFFBEB" stroke="#8C6B7A" stroke-width="1.5"/>
+          <ellipse cx="66" cy="80" rx="8" ry="5" fill="#FFFBEB" stroke="#8C6B7A" stroke-width="1.5"/>
+        </svg>
+      </div>
+
+      <!-- Soft Snow-Dusted Clouds Transition -->
+      <svg class="cloud-border cloud-border--bottom" viewBox="0 0 1440 75" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,75 L0,45 Q75,18 165,42 Q255,6 375,38 Q490,14 610,44 Q730,10 855,40 Q975,12 1100,42 Q1225,8 1340,38 Q1400,20 1440,38 L1440,75 Z" fill="rgba(255, 255, 255, 0.52)"/>
+      </svg>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3: A LITTLE MORE MAGIC (JAPANESE SAKURA + SNOWFALL + KITTEN)
+         ===================================================================== -->
+    <section id="magic" class="section section--magic section--sakura" aria-label="A Little More Magic">
+      <div class="section-backdrop section-backdrop--magic" aria-hidden="true"></div>
+      <!-- Hanging Sakura Branch Top-Right -->
+      <svg class="sakura-branch sakura-branch--magic" viewBox="0 0 360 210" fill="none" aria-hidden="true">
+        <path d="M372,22 C280,52 205,74 115,62 C78,56 44,70 18,90" stroke="#8C6B7A" stroke-width="5.2" stroke-linecap="round"/>
+        <path d="M250,52 C215,92 188,118 148,136" stroke="#8C6B7A" stroke-width="3.2" stroke-linecap="round"/>
+        <g transform="translate(295,46) scale(1.2)"><use href="#sakura-flower"/></g>
+        <g transform="translate(232,62) scale(1.05) rotate(14)"><use href="#sakura-flower"/></g>
+        <g transform="translate(180,114) scale(1.15) rotate(-18)"><use href="#sakura-flower"/></g>
+        <g transform="translate(120,62) scale(1.25) rotate(22)"><use href="#sakura-flower"/></g>
+        <g transform="translate(52,70) scale(0.95) rotate(-12)"><use href="#sakura-flower"/></g>
+      </svg>
+
+      <div class="floating-decor" aria-hidden="true">
+        <span class="lantern lantern--magic-left">
+          <svg viewBox="0 0 56 76" fill="none">
+            <ellipse cx="28" cy="38" rx="22" ry="28" fill="#FDE68A" opacity="0.28"/>
+            <path d="M12 16 C18 9, 38 9, 44 16 L40 60 C34 64, 22 64, 16 60 Z" fill="url(#lanternGlow1)" stroke="#D97706" stroke-width="1.2" stroke-opacity="0.52"/>
+            <circle cx="28" cy="37" r="4.8" fill="#FFFBEB" opacity="0.9"/>
+          </svg>
+        </span>
+        <span class="lantern lantern--magic-right">
+          <svg viewBox="0 0 56 76" fill="none">
+            <ellipse cx="28" cy="38" rx="22" ry="28" fill="#FDE68A" opacity="0.24"/>
+            <path d="M14 18 C20 11, 36 11, 42 18 L38 58 C32 62, 24 62, 18 58 Z" fill="url(#lanternGlow1)" stroke="#D97706" stroke-width="1.2" stroke-opacity="0.48"/>
+            <circle cx="28" cy="37" r="4" fill="#FFFBEB" opacity="0.88"/>
+          </svg>
+        </span>
+
+        <!-- Animated Cute Songbird in Section 3 -->
+        <span class="bird bird--magic">
+          <svg viewBox="0 0 56 44" fill="none">
+            <path class="bird__wing" d="M22 20 C15 8, 6 11, 10 21 C14 26, 21 25, 25 22 Z" fill="#FDE68A" stroke="#6B527F" stroke-width="1.2"/>
+            <ellipse cx="28" cy="24" rx="12" ry="9.5" fill="#FFF1D6" stroke="#6B527F" stroke-width="1.2"/>
+            <circle cx="38" cy="19" r="6.5" fill="#FFF1D6" stroke="#6B527F" stroke-width="1.2"/>
+            <path d="M16 24 L8 20 L12 28 Z" fill="#FCD34D" stroke="#6B527F" stroke-width="1.1"/>
+            <path d="M44 19 L50 21 L44 23 Z" fill="#F9A8D4" stroke="#6B527F" stroke-width="1"/>
+            <circle cx="40" cy="18" r="1.4" fill="#5A3E70"/>
+            <ellipse cx="37.5" cy="21" rx="2.1" ry="1.2" fill="#FBCFE8"/>
+          </svg>
+        </span>
+      </div>
+
+      <div class="container">
+        <div class="magic-spread">
+          <!-- Left Cluster: Remaining Two Photographs (4 & 5) -->
+          <div class="magic-photos">
+            <svg class="trail-ribbon" viewBox="0 0 320 420" fill="none" aria-hidden="true">
+              <path d="M55 60 C190 95, 70 250, 235 320" stroke="#C89D54" stroke-width="1.6" stroke-dasharray="5 7" opacity="0.55"/>
+              <path d="M138 168 L141 176 L149 179 L141 182 L138 190 L135 182 L127 179 L135 176 Z" fill="#FFFBEB" opacity="0.95"/>
+            </svg>
+
+            <!-- Photo 4: Vintage Postage-Stamp Scallop Frame -->
+            <figure class="photo-frame photo-frame--stamp reveal-item" data-reveal-delay="120">
+              <span class="washi-tape washi-tape--top" aria-hidden="true"></span>
+              <div class="photo-frame__media">
+                <img
+                  data-photo-index="3"
+                  src="assets/images/img4.jpg"
+                  alt="Birthday memory 4"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+              <figcaption class="photo-frame__caption photo-frame__caption--editorial" data-photo-caption="3">
+                Sunlit afternoons we never forget
+              </figcaption>
+            </figure>
+
+            <!-- Photo 5: Circular Locket / Cameo Frame -->
+            <figure class="photo-frame photo-frame--cameo reveal-item" data-reveal-delay="260">
+              <div class="photo-frame__media photo-frame__media--cameo">
+                <img
+                  data-photo-index="4"
+                  src="assets/images/img5.jpg"
+                  alt="Birthday memory 5"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+              <figcaption class="photo-frame__caption photo-frame__caption--script" data-photo-caption="4">
+                Forever cherished in every season
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Right Column: Designed Storybook Letter + Interactive Secret Envelope -->
+          <div class="magic-story reveal-item" data-reveal-delay="180">
+            <article class="letter-card">
+              <!-- Sakura Corner Blossom on Letter -->
+              <svg class="letter-sakura" viewBox="-16 -16 32 32" fill="none" aria-hidden="true">
+                <use href="#sakura-flower" transform="scale(1.15)"/>
+              </svg>
+
+              <header class="letter-card__header">
+                <p class="section-eyebrow" data-config="magicSection.eyebrow">A Little More Magic</p>
+                <h2 class="section-title section-title--left" data-config="magicSection.title">Written in Starlight</h2>
+              </header>
+
+              <p class="letter-card__salutation" data-config="magicSection.letterGreeting">Dearest Elena,</p>
+
+              <div class="letter-card__body" id="letter-paragraphs">
+                <p>There is a rare kind of grace in the way you brighten every room you walk into—turning ordinary afternoons into stories worth keeping.</p>
+                <p>As another chapter begins, may your days stay gentle, your dreams grow fearless, and your heart always know how deeply you are loved.</p>
+              </div>
+
+              <p class="letter-card__signoff">
+                <span data-config="magicSection.letterSignOff">With all my warmest wishes,</span>
+                <span class="letter-card__signature" data-config="magicSection.letterSignature">Always yours</span>
+              </p>
+
+              <!-- Interactive Envelope Reveal -->
+              <div class="envelope-wrap">
+                <button
+                  id="envelope-trigger"
+                  class="envelope-card"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="secret-wish-panel"
+                >
+                  <span class="envelope-card__flap" aria-hidden="true"></span>
+                  <span class="envelope-card__seal" aria-hidden="true">
+                    <svg viewBox="0 0 36 36" fill="none">
+                      <circle cx="18" cy="18" r="16" fill="#B69AE8" stroke="#C89D54" stroke-width="1.5"/>
+                      <path d="M18 24.5C18 24.5 11.5 20.1 11.5 15.5C11.5 13.3 13.2 11.8 15.1 11.8C16.4 11.8 17.4 12.5 18 13.5C18.6 12.5 19.6 11.8 20.9 11.8C22.8 11.8 24.5 13.3 24.5 15.5C24.5 20.1 18 24.5 18 24.5Z" fill="#FFF1D6"/>
+                    </svg>
+                  </span>
+                  <span class="envelope-card__prompt" id="envelope-label" data-config="magicSection.envelopeClosedLabel">
+                    Tap to unseal a secret wish
+                  </span>
+                </button>
+
+                <div id="secret-wish-panel" class="secret-note" hidden>
+                  <p class="secret-note__text" data-config="magicSection.secretMessage">
+                    No matter how many birthdays come and go, you will always be the magic in my favorite memories. Here’s to every wish coming true this year.
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- Animated Cute Kitten Resting on Snow Clouds -->
+      <div class="pet-companion pet-companion--kitten" aria-hidden="true">
+        <svg viewBox="0 0 110 92" fill="none">
+          <!-- Swaying Tail -->
+          <path class="pet__tail pet__tail--cat" d="M84 74 Q102 62 96 42 Q90 38 88 46 Q92 58 80 68 Z" fill="#E9D5FF" stroke="#6B527F" stroke-width="1.5" stroke-linejoin="round"/>
+          <!-- Body -->
+          <ellipse cx="56" cy="70" rx="25" ry="15" fill="#F8F5FF" stroke="#6B527F" stroke-width="1.5"/>
+          <!-- Ears -->
+          <path d="M36 33 L32 14 L48 25 Z" fill="#E9D5FF" stroke="#6B527F" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M74 33 L78 14 L62 25 Z" fill="#E9D5FF" stroke="#6B527F" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M37 29 L35 19 L45 25 Z" fill="#FBCFE8"/>
+          <path d="M73 29 L75 19 L65 25 Z" fill="#FBCFE8"/>
+          <!-- Head -->
+          <circle cx="55" cy="41" r="20" fill="#FFFFFF" stroke="#6B527F" stroke-width="1.5"/>
+          <!-- Blush Ribbon Bow -->
+          <path d="M55 59 L46 54 L46 63 Z" fill="#FBCFE8" stroke="#6B527F" stroke-width="1.2"/>
+          <path d="M55 59 L64 54 L64 63 Z" fill="#FBCFE8" stroke="#6B527F" stroke-width="1.2"/>
+          <circle cx="55" cy="59" r="2.6" fill="#FDE68A" stroke="#6B527F" stroke-width="1"/>
+          <!-- Eyes & Nose -->
+          <circle cx="47" cy="40" r="2.7" fill="#5A3E70"/><circle cx="48" cy="39" r="0.9" fill="#FFFFFF"/>
+          <circle cx="63" cy="40" r="2.7" fill="#5A3E70"/><circle cx="64" cy="39" r="0.9" fill="#FFFFFF"/>
+          <ellipse cx="41" cy="46" rx="3.2" ry="1.9" fill="#FBCFE8"/>
+          <ellipse cx="69" cy="46" rx="3.2" ry="1.9" fill="#FBCFE8"/>
+          <path d="M53 44 L57 44 L55 47 Z" fill="#F472B6"/>
+          <path d="M51 49 Q55 53 59 49" stroke="#6B527F" stroke-width="1.4" stroke-linecap="round"/>
+          <!-- Whiskers -->
+          <line x1="32" y1="42" x2="40" y2="43" stroke="#B69AE8" stroke-width="1.2" stroke-linecap="round"/>
+          <line x1="32" y1="47" x2="40" y2="46" stroke="#B69AE8" stroke-width="1.2" stroke-linecap="round"/>
+          <line x1="78" y1="42" x2="70" y2="43" stroke="#B69AE8" stroke-width="1.2" stroke-linecap="round"/>
+          <line x1="78" y1="47" x2="70" y2="46" stroke="#B69AE8" stroke-width="1.2" stroke-linecap="round"/>
+          <!-- Paws -->
+          <ellipse cx="45" cy="80" rx="7" ry="4.5" fill="#FFFFFF" stroke="#6B527F" stroke-width="1.4"/>
+          <ellipse cx="66" cy="80" rx="7" ry="4.5" fill="#FFFFFF" stroke="#6B527F" stroke-width="1.4"/>
+        </svg>
+      </div>
+
+      <!-- Soft Snow Cloud Transition into Finale -->
+      <svg class="cloud-border cloud-border--bottom" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,80 L0,46 Q90,14 200,44 Q315,8 440,42 Q565,12 690,46 Q810,14 940,42 Q1065,8 1190,44 Q1310,16 1440,42 L1440,80 Z" fill="rgba(255, 255, 255, 0.50)"/>
+      </svg>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 4: THE GRAND FINALE (SAKURA GARLAND, BALLOONS, CAKE & WISHES)
+         ===================================================================== -->
+    <section id="finale" class="section section--finale section--sakura" aria-label="The Grand Finale">
+      <div class="section-backdrop section-backdrop--finale" aria-hidden="true"></div>
+      <canvas id="finale-confetti" class="finale-confetti" aria-hidden="true"></canvas>
+
+      <!-- Sakura Blossom Sprig Top-Left -->
+      <svg class="sakura-branch sakura-branch--finale" viewBox="0 0 360 210" fill="none" aria-hidden="true">
+        <path d="M-12,24 C82,56 155,74 240,60" stroke="#8C6B7A" stroke-width="4.5" stroke-linecap="round" opacity="0.72"/>
+        <g transform="translate(60,44) scale(1.1)"><use href="#sakura-flower"/></g>
+        <g transform="translate(135,64) scale(1.2) rotate(18)"><use href="#sakura-flower"/></g>
+        <g transform="translate(215,62) scale(1.0) rotate(-14)"><use href="#sakura-flower"/></g>
+      </svg>
+
+      <!-- Floating Pastel Balloons & Butterfly -->
+      <div class="floating-decor" aria-hidden="true">
+        <svg class="balloons balloons--left" viewBox="0 0 130 190" fill="none">
+          <path d="M40 78 Q38 128 52 178" stroke="#9D7EC9" stroke-width="1.2" opacity="0.6"/>
+          <path d="M84 92 Q78 136 62 178" stroke="#9D7EC9" stroke-width="1.2" opacity="0.6"/>
+          <path d="M48 118 Q52 146 58 178" stroke="#9D7EC9" stroke-width="1.2" opacity="0.6"/>
+          <ellipse cx="40" cy="48" rx="24" ry="30" fill="#FBCFE8" stroke="#FFFFFF" stroke-width="1.5"/>
+          <ellipse cx="32" cy="36" rx="6" ry="10" transform="rotate(-18 32 36)" fill="#FFFFFF" opacity="0.55"/>
+          <ellipse cx="84" cy="62" rx="23" ry="29" fill="#BFDBFE" stroke="#FFFFFF" stroke-width="1.5"/>
+          <ellipse cx="76" cy="50" rx="5.5" ry="9" transform="rotate(-18 76 50)" fill="#FFFFFF" opacity="0.55"/>
+          <ellipse cx="48" cy="88" rx="22" ry="27" fill="#FDE68A" stroke="#FFFFFF" stroke-width="1.5"/>
+          <ellipse cx="40" cy="77" rx="5" ry="8" transform="rotate(-18 40 77)" fill="#FFFFFF" opacity="0.6"/>
+        </svg>
+
+        <svg class="balloons balloons--right" viewBox="0 0 130 190" fill="none">
+          <path d="M90 78 Q92 128 78 178" stroke="#9D7EC9" stroke-width="1.2" opacity="0.6"/>
+          <path d="M46 92 Q52 136 68 178" stroke="#9D7EC9" stroke-width="1.2" opacity="0.6"/>
+          <path d="M82 118 Q78 146 72 178" stroke="#9D7EC9" stroke-width="1.2" opacity="0.6"/>
+          <ellipse cx="90" cy="48" rx="24" ry="30" fill="#BFDBFE" stroke="#FFFFFF" stroke-width="1.5"/>
+          <ellipse cx="82" cy="36" rx="6" ry="10" transform="rotate(-18 82 36)" fill="#FFFFFF" opacity="0.55"/>
+          <ellipse cx="46" cy="62" rx="23" ry="29" fill="#FBCFE8" stroke="#FFFFFF" stroke-width="1.5"/>
+          <ellipse cx="38" cy="50" rx="5.5" ry="9" transform="rotate(-18 38 50)" fill="#FFFFFF" opacity="0.55"/>
+          <ellipse cx="82" cy="88" rx="22" ry="27" fill="#E9D5FF" stroke="#FFFFFF" stroke-width="1.5"/>
+          <ellipse cx="74" cy="77" rx="5" ry="8" transform="rotate(-18 74 77)" fill="#FFFFFF" opacity="0.6"/>
+        </svg>
+      </div>
+
+      <div class="container finale-layout">
+        <p class="section-eyebrow reveal-item" data-config="finaleSection.eyebrow">The Grand Finale</p>
+
+        <!-- Large Animated Birthday Cake with 5 Glowing Candles -->
+        <button
+          id="cake-celebrate-btn"
+          class="cake-stage reveal-item"
+          type="button"
+          aria-label="Birthday cake with five glowing candles. Activate to make a wish."
+          data-reveal-delay="120"
+        >
+          <span class="cake-aura" aria-hidden="true"></span>
+          <span class="cake-wish-ring" aria-hidden="true"></span>
+          <svg class="birthday-cake" viewBox="0 0 360 300" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="tierTop" x1="110" y1="118" x2="250" y2="178" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFF1D6"/>
+                <stop offset="100%" stop-color="#FCE7F3"/>
+              </linearGradient>
+              <linearGradient id="tierBottom" x1="70" y1="175" x2="290" y2="252" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FBCFE8"/>
+                <stop offset="55%" stop-color="#E9D5FF"/>
+                <stop offset="100%" stop-color="#DCEBFF"/>
+              </linearGradient>
+              <linearGradient id="plateGrad" x1="40" y1="248" x2="320" y2="275" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="100%" stop-color="#E9D5FF"/>
+              </linearGradient>
+              <radialGradient id="flameGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.98"/>
+                <stop offset="60%" stop-color="#FDE68A" stop-opacity="0.52"/>
+                <stop offset="100%" stop-color="#FCE7F3" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <!-- Cake Stand -->
+            <path d="M150 264 L210 264 L224 282 L136 282 Z" fill="#E9D5FF" stroke="#C89D54" stroke-width="1.5"/>
+            <ellipse cx="180" cy="260" rx="134" ry="15" fill="url(#plateGrad)" stroke="#C89D54" stroke-width="1.5"/>
+
+            <!-- Bottom Tier -->
+            <rect x="74" y="176" width="212" height="80" rx="20" fill="url(#tierBottom)" stroke="#B69AE8" stroke-width="1.6"/>
+            <path d="M74 192 Q91 208 108 192 Q126 208 144 192 Q162 208 180 192 Q198 208 216 192 Q234 208 252 192 Q269 208 286 192 L286 178 Q286 176 268 176 L92 176 Q74 176 74 178 Z" fill="#FFFFFF" opacity="0.92"/>
+            <!-- Delicate Golden Pearl Garland -->
+            <g fill="#FFF1D6" stroke="#C89D54" stroke-width="1">
+              <circle cx="96" cy="226" r="4"/><circle cx="116" cy="233" r="4"/><circle cx="137" cy="236" r="4"/>
+              <circle cx="158" cy="237" r="4"/><circle cx="180" cy="238" r="4"/><circle cx="202" cy="237" r="4"/>
+              <circle cx="223" cy="236" r="4"/><circle cx="244" cy="233" r="4"/><circle cx="264" cy="226" r="4"/>
+            </g>
+
+            <!-- Top Tier -->
+            <rect x="112" y="114" width="136" height="64" rx="16" fill="url(#tierTop)" stroke="#B69AE8" stroke-width="1.6"/>
+            <path d="M112 128 Q126 142 140 128 Q154 142 168 128 Q182 142 196 128 Q210 142 224 128 Q236 142 248 128 L248 116 Q248 114 234 114 L126 114 Q112 114 112 116 Z" fill="#FFFFFF" opacity="0.95"/>
+
+            <!-- Ribbon Bow Accent -->
+            <path d="M180 176 C162 164, 152 182, 174 182 Z" fill="#C89D54" opacity="0.85"/>
+            <path d="M180 176 C198 164, 208 182, 186 182 Z" fill="#C89D54" opacity="0.85"/>
+            <circle cx="180" cy="177" r="4.5" fill="#6B527F"/>
+
+            <!-- 5 Glowing Candles -->
+            <g class="cake-candles">
+              <g class="candle candle--1">
+                <circle class="candle-halo" cx="132" cy="68" r="18" fill="url(#flameGlow)"/>
+                <rect x="128" y="80" width="8" height="34" rx="4" fill="#FBCFE8" stroke="#B69AE8" stroke-width="1.2"/>
+                <path class="candle-flame" d="M132 58 C136 64, 137 72, 132 75 C127 72, 128 64, 132 58 Z" fill="#FDE68A" stroke="#F59E0B" stroke-width="0.9"/>
+              </g>
+              <g class="candle candle--2">
+                <circle class="candle-halo" cx="156" cy="61" r="18" fill="url(#flameGlow)"/>
+                <rect x="152" y="73" width="8" height="41" rx="4" fill="#E9D5FF" stroke="#B69AE8" stroke-width="1.2"/>
+                <path class="candle-flame" d="M156 51 C160 57, 161 65, 156 68 C151 65, 152 57, 156 51 Z" fill="#FDE68A" stroke="#F59E0B" stroke-width="0.9"/>
+              </g>
+              <g class="candle candle--3">
+                <circle class="candle-halo" cx="180" cy="54" r="20" fill="url(#flameGlow)"/>
+                <rect x="176" y="67" width="8" height="47" rx="4" fill="#BFDBFE" stroke="#B69AE8" stroke-width="1.2"/>
+                <path class="candle-flame" d="M180 44 C185 51, 186 59, 180 63 C174 59, 175 51, 180 44 Z" fill="#FEF08A" stroke="#F59E0B" stroke-width="0.9"/>
+              </g>
+              <g class="candle candle--4">
+                <circle class="candle-halo" cx="204" cy="61" r="18" fill="url(#flameGlow)"/>
+                <rect x="200" y="73" width="8" height="41" rx="4" fill="#E9D5FF" stroke="#B69AE8" stroke-width="1.2"/>
+                <path class="candle-flame" d="M204 51 C208 57, 209 65, 204 68 C199 65, 200 57, 204 51 Z" fill="#FDE68A" stroke="#F59E0B" stroke-width="0.9"/>
+              </g>
+              <g class="candle candle--5">
+                <circle class="candle-halo" cx="228" cy="68" r="18" fill="url(#flameGlow)"/>
+                <rect x="224" y="80" width="8" height="34" rx="4" fill="#FBCFE8" stroke="#B69AE8" stroke-width="1.2"/>
+                <path class="candle-flame" d="M228 58 C232 64, 233 72, 228 75 C223 72, 224 64, 228 58 Z" fill="#FDE68A" stroke="#F59E0B" stroke-width="0.9"/>
+              </g>
+            </g>
+          </svg>
+          <span class="cake-hint-wrap">
+            <svg class="cake-pointer cake-pointer--left" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <path d="M7 18 L14 11 L21 18" stroke="#FDE68A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M7 12 L14 5 L21 12" stroke="#FFFBEB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+            </svg>
+            <span class="cake-hint" id="cake-hint" data-config="finaleSection.cakeHint">Tap the cake for birthday confetti</span>
+            <svg class="cake-pointer cake-pointer--right" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <path d="M7 18 L14 11 L21 18" stroke="#FDE68A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M7 12 L14 5 L21 12" stroke="#FFFBEB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+            </svg>
+          </span>
+        </button>
+
+        <p id="wish-blessing" class="wish-blessing" hidden aria-live="polite"></p>
+
+        <div class="finale-copy reveal-item" data-reveal-delay="220">
+          <h2 class="finale-title">
+            <span data-config="finaleSection.wishHeadingPrefix">Make a Wish,</span>
+            <span class="finale-title__name" data-config="name">Elena</span>
+          </h2>
+          <p class="finale-message" data-config="finaleSection.wishMessage">
+            Close your eyes for a quiet second, make your sweetest wish, and let the stars carry it into the year ahead.
+          </p>
+          <p class="finale-closing" data-config="finaleSection.closingLine">
+            Made with love, just for you.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
